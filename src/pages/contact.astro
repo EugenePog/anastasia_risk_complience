@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Skyline from '../components/Skyline.astro';
+import Field from '../components/Field.astro';
+import { limits, topics } from '../lib/contact';
+import { site } from '../config/site';
+
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+
+<BaseLayout
+  title="Contact | Anastasiia Kurdiukova"
+  description="Contact Anastasiia Kurdiukova about executive opportunities, speaking invitations or professional collaborations."
+>
+  <Skyline eager overlay="band">
+    <div class="wrap head">
+      <h1>Contact</h1>
+      <p class="lead">Get in touch</p>
+      <p class="soft">Contact me about executive opportunities, speaking invitations or professional collaborations.</p>
+    </div>
+  </Skyline>
+  <div class="wrap columns">
+    <div class="panel">
+      <div id="sent" class="sent" role="status" tabindex="-1" hidden>
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#8A6A2E" stroke-width="2"><circle cx="24" cy="24" r="22"></circle><path d="M14 25l7 7 13-15"></path></svg>
+        <h2>Message sent</h2>
+        <p>Thank you for getting in touch. Your message has been sent.</p>
+        <button type="button" id="again" class="link">Send another message</button>
+      </div>
+
+      <form id="contact-form" method="post" action="/api/contact" novalidate>
+        <noscript>
+          <p class="alert">This form needs JavaScript for its spam check. You can also <a href={site.linkedin}>connect with me on LinkedIn</a>.</p>
+        </noscript>
+        <div id="failed" class="alert" role="alert" tabindex="-1" hidden>
+          <span id="failed-text"></span> <a href={site.linkedin}>Connect with me on LinkedIn</a>.
+        </div>
+        <div id="invalid" class="alert" role="alert" tabindex="-1" hidden>
+          Please complete the highlighted fields.
+          <ul id="invalid-list"></ul>
+        </div>
+
+        <div class="pair">
+          <Field name="firstName" label="First name"><input id="firstName" name="firstName" autocomplete="given-name" maxlength={limits.firstName} required aria-describedby="firstName-error" /></Field>
+          <Field name="lastName" label="Last name"><input id="lastName" name="lastName" autocomplete="family-name" maxlength={limits.lastName} required aria-describedby="lastName-error" /></Field>
+        </div>
+        <div class="pair">
+          <Field name="email" label="Email address"><input id="email" name="email" type="email" autocomplete="email" maxlength={limits.email} required aria-describedby="email-error" /></Field>
+          <Field name="company" label="Company or organisation" optional><input id="company" name="company" autocomplete="organization" maxlength={limits.company} aria-describedby="company-error" /></Field>
+        </div>
+        <Field name="topic" label="What are you getting in touch about?">
+          <select id="topic" name="topic" required aria-describedby="topic-error">
+            <option value="">Select an option</option>
+            {Object.entries(topics).map(([value, label]) => <option {value}>{label}</option>)}
+          </select>
+        </Field>
+        <Field name="message" label="Message">
+          <p id="speaking-hint" class="hint" hidden>For speaking invitations, please include the event date, audience and format if known.</p>
+          <textarea id="message" name="message" rows="6" maxlength={limits.message} required aria-describedby="speaking-hint message-error"></textarea>
+        </Field>
+        <div class="trap" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="contact" data-theme="light"></div>}
+        <div class="send">
+          <p>Protected by a spam check. Your details are used only to reply.</p>
+          <button type="submit" id="submit" class="btn btn-gold">Send message</button>
+        </div>
+      </form>
+    </div>
+
+    <aside aria-label="Other ways to connect">
+      <div>
+        <h2 class="eyebrow">Other ways to connect</h2>
+        <a class="other" href={site.linkedin}>Connect with me on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="other" href={site.instagram}>Follow @pro_compliance on Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="speaking navy dark">
+        <p class="eyebrow">About · Speaking</p>
+        <p class="soft">Talks for boards, executive teams and risk, compliance and transformation leaders.</p>
+        <a href="/#speaking">See speaking topics in About <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+  </div>
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</BaseLayout>
+
+<script>
+  import { validate, type ContactResult, type FieldErrors } from '../lib/contact';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('contact-form');
+  const topic = $<HTMLSelectElement>('topic');
+  const submit = $<HTMLButtonElement>('submit');
+  const labels = { firstName: 'First name', lastName: 'Last name', email: 'Email address', company: 'Company or organisation', topic: 'What are you getting in touch about?', message: 'Message' };
+
+  const showHint = () => ($('speaking-hint').hidden = topic.value !== 'speaking');
+  topic.addEventListener('change', showHint);
+
+  const query = new URLSearchParams(location.search);
+  if (query.get('topic') === 'speaking') topic.value = 'speaking';
+  showHint();
+
+  function showErrors(errors: FieldErrors) {
+    const names = Object.keys(labels) as (keyof typeof labels)[];
+    const links: HTMLLIElement[] = [];
+    for (const name of names) {
+      const message = errors[name];
+      const error = $(`${name}-error`);
+      error.textContent = message ?? '';
+      error.hidden = !message;
+      if (!message) {
+        $(name).removeAttribute('aria-invalid');
+        continue;
+      }
+      $(name).setAttribute('aria-invalid', 'true');
+      const link = Object.assign(document.createElement('a'), { href: `#${name}`, textContent: `${labels[name]}: ${message}` });
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        $(name).focus();
+      });
+      const item = document.createElement('li');
+      item.append(link);
+      links.push(item);
+    }
+    $('invalid-list').replaceChildren(...links);
+    $('invalid').hidden = links.length === 0;
+    if (links.length > 0) $('invalid').focus();
+  }
+
+  function showFailure(text: string) {
+    $('failed-text').textContent = text;
+    $('failed').hidden = false;
+    $('failed').focus();
+  }
+  const undelivered = 'Your message couldn’t be sent. Your text is kept. Please try again, or reach me another way:';
+  if (query.has('error')) showFailure(undelivered);
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    $('failed').hidden = true;
+    const input = Object.fromEntries(new FormData(form));
+    const { errors } = validate(input);
+    showErrors(errors);
+    if (Object.keys(errors).length > 0) return;
+
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      });
+      const result = (await response.json()) as ContactResult['body'];
+      if (response.ok && result.ok) {
+        form.reset();
+        showHint();
+        form.hidden = true;
+        $('sent').hidden = false;
+        $('sent').focus();
+      } else if (!result.ok && result.errors) {
+        showErrors(result.errors);
+      } else if (!result.ok && result.error === 'rate') {
+        showFailure('Too many messages in a short time. Please wait a minute and try again, or reach me another way:');
+      } else if (!result.ok && result.error === 'spam') {
+        showFailure('The spam check didn’t complete. Please try again in a moment, or reach me another way:');
+      } else {
+        showFailure(undelivered);
+      }
+    } catch {
+      showFailure(undelivered);
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Send message';
+      window.turnstile?.reset(); // a token works only once
+    }
+  });
+
+  $('again').addEventListener('click', () => {
+    $('sent').hidden = true;
+    form.hidden = false;
+    $('firstName').focus();
+  });
+</script>
+
+<style>
+  .head { padding-block: 80px 220px; display: flex; flex-direction: column; gap: 16px; }
+  .head .soft { font-size: 18px; max-width: 560px; }
+  h1 { font-size: 56px; line-height: 1.1; }
+  .columns { position: relative; margin-top: -170px; padding-bottom: 104px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+  .panel { min-width: 0; padding: 44px 44px 40px; background: #fff; border-top: 3px solid var(--gold); box-shadow: 0 24px 60px rgba(11, 23, 48, 0.14); }
+  form { display: flex; flex-direction: column; gap: 22px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+  .alert { padding: 14px 16px; font-size: 15px; line-height: 1.5; background: #fef3f2; border: 1px solid #f3b8b2; color: #8a1c13; }
+  .alert :global(a), .alert :global(a:hover) { color: inherit; text-decoration: underline; }
+  .alert ul { margin-top: 6px; padding-left: 20px; list-style: disc; }
+  .hint { padding: 10px 12px; font-size: 14px; background: #f7f1e3; border-left: 2px solid var(--gold); }
+  .trap { position: absolute; left: -9999px; }
+  .send { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .send p { font-size: 13px; color: var(--muted); }
+  .btn:disabled { opacity: 0.7; cursor: progress; }
+  .sent { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 40px 0; text-align: center; }
+  .sent:focus { outline: none; box-shadow: none; }
+  .sent h2 { font-size: 28px; color: var(--navy); }
+  .sent .link { background: none; border-width: 0 0 1px; font-family: inherit; cursor: pointer; }
+  aside { padding-top: 200px; display: flex; flex-direction: column; gap: 28px; }
+  .other { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 500; color: var(--navy); }
+  .speaking { padding: 28px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .speaking a { font-size: 14px; font-weight: 600; color: var(--gold); }
+  @media (max-width: 960px) {
+    .columns { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }
+    aside { padding-top: 0; }
+  }
+  @media (max-width: 720px) {
+    .head { padding-block: 48px 200px; }
+    h1 { font-size: 38px; }
+    .panel { padding: 28px 18px; }
+    .send .btn { width: 100%; }
+  }
+</style>

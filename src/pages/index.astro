@@ -1,0 +1,382 @@
+---
+import '@fontsource/pinyon-script/latin.css';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Skyline from '../components/Skyline.astro';
+import Portrait from '../components/Portrait.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import FollowSeries from '../components/FollowSeries.astro';
+import { getArticlesSeriesFirst } from '../lib/articles';
+import { site } from '../config/site';
+
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+// TODO(confirm): which employer names, figures (30%, 46%, multimillion-euro projected) and
+// inspection findings may be disclosed. The text lives in src/content/cases.
+const cases = (await getCollection('cases')).sort(byOrder).map((entry) => entry.data);
+const featured = cases.filter((item) => item.placement === 'featured');
+const supporting = cases.filter((item) => item.placement === 'supporting');
+const more = cases.filter((item) => item.placement === 'list');
+const talks = (await getCollection('talks')).sort(byOrder).map((entry) => entry.data);
+const timeline = (await getCollection('timeline')).sort(byOrder).map((entry) => entry.data);
+const articles = (await getArticlesSeriesFirst()).slice(0, 3);
+
+const employers = ['Booking.com', 'J.P. Morgan', 'Mercedes-Benz Bank', 'Air France–KLM'];
+const metrics = [
+  { figure: '17+', text: 'years of experience in legal, risk and compliance', large: true },
+  { figure: 'Team leadership', text: 'Leading legal and risk professional teams' },
+  { figure: 'EMEA · APAC · NA', text: 'Global remit across three regions' },
+];
+const situations = [
+  ['Lead risk through cross-border integration', 'Bring multiple workstreams into one view so executives can prioritise material exposures, agree who owns them and decide what needs escalation.'],
+  ['Build risk and compliance functions that can scale', 'Define ownership, controls, reporting and escalation, then help business teams put them into practice.'],
+  ['Strengthen ethics and conduct', 'Clarify expectations through training, speak-up channels, investigations and follow-through on identified issues.'],
+  ['Govern AI adoption and regulatory change', 'Work with Product, Operations, Data and Privacy to define customer safeguards, monitoring and accountability before deployment.'],
+];
+const expertise = [
+  ['Enterprise risk & internal controls', 'Risk assessment, mitigation, executive reporting, SOX assurance and control design.'],
+  ['Ethics, compliance & financial crime', 'Programme design, speak-up, investigations, anti-bribery, conflicts of interest, AML and sanctions.'],
+  ['AI governance & digital regulation', 'Risk review for AI-enabled use cases, safeguards, monitoring and regulatory readiness.'],
+  ['Legal & commercial governance', 'Cross-border legal advice, contract governance, data protection and information security oversight.'],
+  ['Third-party risk & operational governance', 'Vendor assurance, due diligence and remediation across outsourced operations.'],
+];
+const credentials = [
+  ['LL.B. (Common Law)', 'University of London'],
+  ['Master’s Degree in Civil Law', 'Russian Academy of Justice, magna cum laude'],
+  ['Bachelor Legal Degree', 'magna cum laude'],
+  ['Certified Internal Auditor', ''], // TODO(confirm): exact CIA credential wording
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: Astro.site?.href,
+  sameAs: [site.linkedin, site.instagram],
+};
+---
+
+<BaseLayout
+  title="Anastasiia Kurdiukova | Risk & Compliance Leader"
+  description="Executive portfolio of Anastasiia Kurdiukova: enterprise risk, compliance and AI governance leadership in international technology and financial services."
+  {jsonLd}
+>
+  <Skyline eager>
+    <div class="wrap hero">
+      <div class="hero-text">
+        <p class="topics">AI Governance <span aria-hidden="true">|</span> Risk Management <span aria-hidden="true">|</span> Compliance Transformation</p>
+        <h1>Risk leadership for global businesses in transition</h1>
+        <p class="intro">I lead enterprise risk, compliance and controls across international technology and financial services. At Booking.com, I lead risk work for global B2B integration. I’ve built a risk and compliance function from the ground up and served on the Executive Committee of Mercedes-Benz Bank. My legal background and 17+ years of experience help me turn complex requirements into clear decisions, accountable owners and controls teams can run.</p>
+        <div class="buttons actions">
+          <a href="/#impact" class="btn btn-gold">View leadership &amp; impact</a>
+          <a href="/contact" class="btn btn-line">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-person">
+        <Portrait />
+        <div class="person-text">
+          <p class="signature">{site.name}</p>
+          <p class="fields">AI <span aria-hidden="true">|</span> TECH <span aria-hidden="true">|</span> FINANCE</p>
+        </div>
+      </div>
+    </div>
+  </Skyline>
+
+  <section class="navy dark highlights" aria-label="Career highlights and leadership at a glance">
+    <div class="wrap">
+      <div class="employers">
+        <p class="eyebrow">Career highlights</p>
+        <ul>{employers.map((name) => <li>{name}</li>)}</ul>
+      </div>
+      <ul class="metrics">
+        {metrics.map(({ figure, text, large }) => (
+          <li><span class:list={['figure', { large }]}>{figure}</span><span class="soft">{text}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="impact" aria-labelledby="impact-h">
+    <div class="wrap section stack" style="--gap: 48px">
+      <div class="stack narrow">
+        <h2 id="impact-h" class="h2">Leadership &amp; Impact</h2>
+        <p class="lead">Setting priorities, building functions, leading at executive level</p>
+        <p>Selected work in enterprise risk, technology governance and ethics and compliance. These cases describe in-house leadership and contributions across international organisations.</p>
+      </div>
+      <div class="grid" style="--min: 320px">
+        {featured.map((item) => (
+          <article class="card case">
+            <p class="eyebrow">{item.organisation}{item.context && ` · ${item.context}`}</p>
+            <p class="case-figure">{item.figure}</p>
+            <p class="case-label">{item.figureLabel}</p>
+            <h3>{item.title}</h3>
+            <dl>
+              <div><dt>Remit</dt><dd>{item.remit}</dd></div>
+              <div><dt>Action</dt><dd>{item.action}</dd></div>
+              <div><dt>Outcome</dt><dd>{item.outcome}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+      {supporting.map((item) => (
+        <article class="supporting">
+          <p class="supporting-figure">{item.figure}</p>
+          <div>
+            <p class="eyebrow">Supporting case · {item.organisation}</p>
+            <h3>{item.title}</h3>
+            <p>{item.action} {item.outcome}</p>
+          </div>
+        </article>
+      ))}
+      <div class="more">
+        <h3 class="eyebrow">More selected work</h3>
+        <ul>
+          {more.map((item) => (
+            <li><strong>{item.figure}</strong>{item.figureLabel && ` ${item.figureLabel}`} · {item.title} · {item.organisation}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise" class="navy dark" aria-labelledby="expertise-h">
+    <div class="wrap section split">
+      <div class="stack" style="--gap: 32px">
+        <div class="stack" style="--gap: 14px">
+          <h2 id="expertise-h" class="h2">Expertise</h2>
+          <p class="eyebrow">How I help</p>
+          <p class="lead">Four situations where leaders bring me in</p>
+        </div>
+        <ol class="situations">
+          {situations.map(([title, text], index) => (
+            <li>
+              <span class="num" aria-hidden="true">0{index + 1}</span>
+              <div class="stack" style="--gap: 8px"><h3>{title}</h3><p class="soft">{text}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="expertise-card">
+        <p class="eyebrow">Core expertise</p>
+        {expertise.map(([title, text]) => <div><h3>{title}</h3><p class="soft">{text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap section stack" style="--gap: 56px">
+      <div class="bio">
+        <div class="stack" style="--gap: 14px">
+          <h2 id="about-h" class="h2">About</h2>
+          <p class="lead">Clear requirements, named owners, controls that work</p>
+        </div>
+        <div class="stack bio-text" style="--gap: 18px">
+          <p>I began my career as regional legal counsel, advising businesses across jurisdictions. That work shaped how I lead risk today: make the requirements clear, agree who owns the decision and make sure the controls work in practice.</p>
+          <p>I’ve applied that approach in global technology, regulated financial services and as founder of Playroom Nearby, a platform for families and playroom operators.</p>
+          <p class="jump">
+            <a class="link" href="#experience">See professional experience <span aria-hidden="true">↓</span></a>
+            <a class="link" href="#speaking">Speaking topics <span aria-hidden="true">↓</span></a>
+          </p>
+        </div>
+      </div>
+      <div class="split">
+        <div id="experience">
+          <h3 class="eyebrow">Professional experience</h3>
+          <ol class="timeline">
+            {timeline.map((job) => (
+              <li>
+                <span class="period">{job.period}</span>
+                <div class="stack" style="--gap: 6px">
+                  <h4>{job.organisation}</h4>
+                  {job.roles.map((role) => (
+                    <p><strong>{role.title}{!role.dates && '.'}</strong>{role.dates && ` (${role.dates}).`} {role.text}</p>
+                  ))}
+                  {job.linkToCases && <a class="related" href="#impact">Related cases <span aria-hidden="true">→</span></a>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="stack" style="--gap: 28px">
+          <div class="credentials">
+            <h3 class="eyebrow">Education &amp; credentials</h3>
+            <ul>{credentials.map(([title, detail]) => <li><strong>{title}</strong>{detail && <span>{detail}</span>}</li>)}</ul>
+          </div>
+          <div class="founder navy dark">
+            <p class="eyebrow">Founder</p>
+            <h3>Playroom Nearby</h3>
+            <p class="soft">A platform for families and playroom operators.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <Skyline id="speaking">
+      <div class="wrap section stack" style="--gap: 48px">
+        <div class="speaking-head">
+          <div class="stack" style="--gap: 14px">
+            <p class="eyebrow">About · Speaking</p>
+            <h3>The decisions behind responsible AI, effective controls and integration</h3>
+            <p class="soft">I speak to leadership teams, boards and conference audiences about the decisions behind responsible AI adoption, effective controls and cross-border integration.</p>
+          </div>
+          <a href="/contact?topic=speaking" class="btn btn-gold">Speaking enquiry</a>
+        </div>
+        <div class="grid" style="--gap: 24px">
+          {talks.map((talk) => (
+            <article class="talk"><p class="eyebrow">{talk.audience}</p><h4>{talk.title}</h4><p class="soft">{talk.summary}</p></article>
+          ))}
+        </div>
+        {/* TODO(confirm): verified event photo, talk recording or organiser quote goes beside the bio when available. */}
+        <div class="stack speaker" style="--gap: 14px">
+          <p class="eyebrow">Speaker bio</p>
+          <p>Anastasiia Kurdiukova is a risk and compliance leader with 17+ years across international technology and financial services. She leads risk work for global B2B integration at Booking.com and previously served on the Executive Committee of Mercedes-Benz Bank as Head of Compliance &amp; Information Security.</p>
+        </div>
+      </div>
+    </Skyline>
+  </section>
+
+  <section aria-labelledby="blog-h">
+    <div class="wrap section stack" style="--gap: 40px">
+      <div class="blog-head">
+        <div class="stack" style="--gap: 14px">
+          <h2 id="blog-h" class="h2">Blog</h2>
+          <p>Latest from the AI Risk Series and other articles</p>
+        </div>
+        {articles.length > 0 && <a class="link" href="/blog">View all articles on the Blog <span aria-hidden="true">→</span></a>}
+      </div>
+      {articles.length > 0
+        ? <div class="grid">{articles.map((article) => <ArticleCard {article} />)}</div>
+        : <FollowSeries />}
+    </div>
+  </section>
+
+  <section class="navy dark cta" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="stack" style="--gap: 14px">
+        <h2 id="contact-h" class="h2">Contact</h2>
+        <p class="soft">Contact me about executive opportunities, speaking invitations or professional collaborations.</p>
+      </div>
+      <div class="buttons actions">
+        <a href="/contact" class="btn btn-gold">Get in touch</a>
+        <a href={site.linkedin} class="btn btn-line">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 720px; }
+  .buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  ol { margin: 0; padding: 0; list-style: none; }
+
+  .hero { display: flex; align-items: center; gap: 64px; padding-block: 96px 88px; }
+  .hero-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .topics { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-left: 16px; border-left: 2px solid var(--gold); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .topics span, .fields span { color: var(--gold); }
+  h1 { font-size: 60px; line-height: 1.08; max-width: 640px; }
+  .intro { font-size: 18px; line-height: 1.65; color: rgba(245, 247, 250, 0.88); max-width: 620px; }
+  .hero-person { flex: 0 0 340px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+  .signature { font-family: 'Pinyon Script', cursive; font-size: 34px; line-height: 1.1; color: var(--gold); }
+  .fields { margin-top: 12px; font-size: 12px; letter-spacing: 0.24em; }
+
+  .highlights { border-top: 1px solid rgba(213, 174, 103, 0.35); padding-block: 36px; }
+  .employers { display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid var(--gold-line); }
+  .employers ul { display: flex; flex-wrap: wrap; gap: 8px 32px; font: 400 22px/1.4 var(--serif); }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-top: 28px; font-size: 14px; }
+  .metrics li { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .figure { font: 400 28px/1.2 var(--serif); color: var(--gold); }
+  .figure.large { font-size: 40px; line-height: 1; }
+
+  .case { border-top: 3px solid var(--gold); padding: 36px 32px; display: flex; flex-direction: column; gap: 18px; }
+  .case .eyebrow, .supporting .eyebrow { letter-spacing: 0.16em; }
+  .case-figure { font: 400 46px/1 var(--serif); color: var(--navy); }
+  .case-label { margin-top: -10px; font-size: 13px; color: var(--muted); }
+  .case h3 { font-size: 23px; line-height: 1.3; color: var(--navy); }
+  dl { display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.55; }
+  dt, strong { font-weight: 600; color: var(--navy); }
+  .supporting { display: flex; align-items: center; gap: 28px; padding: 24px 32px; background: #fff; border: 1px solid var(--card-line); font-size: 16px; line-height: 1.5; }
+  .supporting-figure { font: 400 38px/1 var(--serif); color: var(--navy); }
+  .supporting h3 { margin-block: 4px; font: 600 16px/1.5 var(--sans); color: var(--navy); }
+  .more { border-top: 1px solid var(--line); }
+  .more .eyebrow { padding: 20px 0 8px; }
+  .more ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; font-size: 15px; line-height: 1.5; }
+  .more li { padding: 14px 0; border-bottom: 1px solid var(--card-line); }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; align-items: start; }
+  .situations li { display: flex; gap: 22px; padding: 24px 0; border-top: 1px solid var(--gold-line); }
+  .situations li:last-child { border-bottom: 1px solid var(--gold-line); }
+  .situations h3 { font: 600 19px/1.3 var(--sans); }
+  .situations p { font-size: 15px; }
+  .num { font: 400 22px/1.2 var(--serif); color: var(--gold); }
+  .expertise-card { display: flex; flex-direction: column; gap: 24px; padding: 40px 36px; background: var(--navy-deep); border: 1px solid var(--gold-line); }
+  .expertise-card h3 { margin-bottom: 6px; font-size: 20px; }
+  .expertise-card .soft { font-size: 14px; line-height: 1.55; }
+
+  .bio { display: grid; grid-template-columns: 1fr minmax(0, 680px); gap: 64px; }
+  .bio-text { font-size: 18px; line-height: 1.7; }
+  .jump { display: flex; gap: 12px 28px; flex-wrap: wrap; }
+  .timeline { margin-top: 20px; border-bottom: 1px solid var(--line); }
+  .timeline li { display: flex; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+  .period { flex: 0 0 120px; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .timeline h4 { font-size: 20px; font-weight: 600; color: var(--navy); }
+  .related { font-size: 13px; font-weight: 600; color: var(--gold-text); }
+  .credentials { padding: 32px; background: #fff; border: 1px solid var(--card-line); }
+  .credentials ul { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5; }
+  .credentials li { display: flex; flex-direction: column; }
+  .founder { padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .founder h3 { font-size: 22px; }
+  .founder .soft { font-size: 15px; }
+
+  .speaking-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 48px; flex-wrap: wrap; }
+  .speaking-head > div { flex: 1 1 560px; max-width: 720px; min-width: 0; }
+  .speaking-head h3 { font-size: 38px; line-height: 1.15; }
+  .talk { padding: 32px; display: flex; flex-direction: column; gap: 14px; background: rgba(7, 16, 34, 0.82); border: 1px solid rgba(213, 174, 103, 0.35); }
+  .talk .eyebrow { font-weight: 400; letter-spacing: 0.16em; }
+  .talk h4 { font-size: 24px; }
+  .talk .soft { font-size: 15px; }
+  .speaker { max-width: 760px; }
+  .speaker p:last-child { font-size: 16px; line-height: 1.65; }
+
+  .blog-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .cta { border-top: 1px solid rgba(213, 174, 103, 0.35); padding-block: 88px; }
+  .cta .wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .cta .stack { max-width: 560px; }
+
+  @media (max-width: 1080px) {
+    .split { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .bio { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .hero { gap: 40px; }
+    .hero-person { flex-basis: 300px; }
+    h1 { font-size: 48px; }
+  }
+  @media (max-width: 860px) {
+    .hero { flex-direction: column; align-items: stretch; }
+    .hero-person { flex: none; flex-direction: row; justify-content: flex-start; text-align: left; }
+    .more ul { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .hero { padding-block: 36px 40px; gap: 32px; }
+    .hero-text { gap: 20px; }
+    .topics { font-size: 10px; letter-spacing: 0.16em; gap: 2px 8px; padding-left: 10px; }
+    h1 { font-size: 38px; line-height: 1.1; }
+    .intro { font-size: 16px; line-height: 1.6; }
+    .signature { font-size: 28px; }
+    .fields { margin-top: 6px; font-size: 11px; }
+    .buttons { gap: 12px; }
+    .highlights { padding-block: 28px; }
+    .employers ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; font-size: 17px; width: 100%; }
+    .metrics { grid-template-columns: 1fr; gap: 18px; }
+    .figure { font-size: 22px; }
+    .figure.large { font-size: 30px; }
+    .case { padding: 26px 22px; gap: 14px; }
+    .case-figure { font-size: 38px; }
+    .case h3 { font-size: 20px; }
+    .supporting { flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px 20px; }
+    .expertise-card, .credentials, .founder, .talk { padding: 26px 20px; }
+    .timeline li { flex-direction: column; gap: 6px; }
+    .period { flex: none; }
+    .speaking-head h3 { font-size: 27px; }
+    .speaking-head .btn { width: 100%; }
+    .cta { padding-block: 48px; }
+    .cta .buttons { width: 100%; }
+  }
+</style>

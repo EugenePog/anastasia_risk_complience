@@ -1,0 +1,8 @@
+# Runtime secrets for local use. Copy to .dev.vars (gitignored).
+# In production set these in the Cloudflare dashboard as type "Secret".
+# Turnstile "always passes" test secret:
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Leave empty locally and the form shows its "couldn't be sent" message.
+RESEND_API_KEY=
+CONTACT_TO_EMAIL=
+CONTACT_FROM_EMAIL=

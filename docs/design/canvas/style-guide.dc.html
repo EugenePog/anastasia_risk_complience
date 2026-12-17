@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style guide and sitemap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#17243A}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; background: #F7F6F2; padding: 64px 80px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #8A6A2E; font-weight: 600">Design system v1</span><h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 44px; color: #0B1730">Style guide &amp; sitemap</h1></div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #8A6A2E">Colour</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; font-size: 12px; line-height: 1.5">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #071022"></div><strong>Deep navy</strong>#071022 · header, footer</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #0B1730"></div><strong>Midnight navy</strong>#0B1730 · dark sections</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #D5AE67"></div><strong>Warm gold</strong>#D5AE67 · rules, CTAs, on navy only</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #8A6A2E"></div><strong>Text gold</strong>#8A6A2E · labels on light (4.6:1)</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #F7F6F2; border: 1px solid #D9D2BF"></div><strong>Off-white</strong>#F7F6F2 · reading sections</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #17243A"></div><strong>Body text</strong>#17243A (14.4:1)</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #F5F7FA; border: 1px solid #D9D2BF"></div><strong>Light text</strong>#F5F7FA on navy (16.6:1)</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; background: #4A566B"></div><strong>Muted text</strong>#4A566B (6.9:1)</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #4A566B">Gold #D5AE67 on off-white is 1.9:1, so it is never used for text on light backgrounds. Gold on navy and navy on gold are both 8.6:1.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #8A6A2E">Type</h2>
+<div style="display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; padding: 28px">
+<div style="font-family: 'Playfair Display', serif; font-size: 56px; line-height: 1.1; color: #0B1730">Hero 60 / 38 mobile</div>
+<div style="font-family: 'Playfair Display', serif; font-size: 42px; color: #0B1730">H2 Section 42 / 30</div>
+<div style="font-family: 'Playfair Display', serif; font-size: 23px; color: #0B1730">H3 Card title 23 / 20</div>
+<div style="font-size: 17px; line-height: 1.65">Body Inter 17–18 / line-height 1.65. Reading measure 680 px max.</div>
+<div style="font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #8A6A2E; font-weight: 600">Eyebrow label · Inter 12 / tracking .22em</div>
+<div style="font-family: 'Pinyon Script', cursive; font-size: 36px; color: #8A6A2E">Signature script, hero only</div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #8A6A2E">Components</h2>
+<div style="background: #0B1730; padding: 28px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center">
+<span style="background: #D5AE67; color: #0B1730; padding: 15px 28px; font-size: 15px; font-weight: 600">Primary</span>
+<span style="border: 1px solid rgba(245,247,250,.55); color: #F5F7FA; padding: 14px 28px; font-size: 15px">Secondary</span>
+<span style="background: #E4C489; color: #0B1730; padding: 15px 28px; font-size: 15px; font-weight: 600; outline: 2px solid #D5AE67; outline-offset: 3px">Hover + focus</span>
+<span style="display: flex; align-items: center; gap: 12px; color: #F5F7FA; font-size: 12px; letter-spacing: .2em"><span style="width: 2px; height: 28px; background: #D5AE67"></span>GOLD RULE</span>
+</div>
+<div style="background: #FFFFFF; border-top: 3px solid #D5AE67; padding: 24px; font-size: 14px; line-height: 1.55">Case card: org label → headline figure → title → Remit / Action / Outcome. Square corners, 3 px gold top rule, shadow on hover only.</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.55; color: #4A566B">Spacing on an 8 px grid; section padding 104 px desktop, 48 px mobile; content width 1,200 px; radius 2 px.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #8A6A2E">Sitemap</h2>
+<p style="margin: 0; font-size: 13px; color: #4A566B">Menu: Home · Leadership &amp; Impact · Expertise · About · Blog · Contact. Each section or page H1/H2 uses exactly its menu label; a descriptive line sits under it. Current item is gold with an underline. Speaking sits inside About; /#speaking still deep-links there.</p>
+<div style="background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5">
+<div><strong style="color: #0B1730">/</strong> Home: hero → career highlights &amp; metrics → #impact → #expertise → #about (bio, #experience, credentials, #speaking talks) → insights preview → contact CTA</div>
+<div><strong style="color: #0B1730">/blog</strong> Blog: AI Risk Series first, topic filters, cards link to /blog/{slug} or LinkedIn</div>
+<div><strong style="color: #0B1730">/blog/{slug}</strong> Article template (680 px measure) for original posts</div>
+<div><strong style="color: #0B1730">/contact</strong> Form; <strong style="color: #0B1730">?topic=speaking</strong> preselects Speaking invitation and shows the event hint</div>
+<div style="color: #4A566B">Optional later: /impact with all 10 case studies in full, if the homepage list grows long.</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

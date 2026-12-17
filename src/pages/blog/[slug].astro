@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { describe, getArticles } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const own = (await getArticles()).filter((article) => !article.data.externalUrl);
+  return own.map((article) => {
+    if (!article.body?.trim()) {
+      throw new Error(`"${article.data.title}" has neither a LinkedIn link nor any text. Add one of them, or tick Draft.`);
+    }
+    return { params: { slug: article.id }, props: { article } };
+  });
+}
+
+const { article } = Astro.props;
+const { title, summary, ogImage, date: published } = article.data;
+const { topic, date, isoDate } = describe(article);
+const { Content } = await render(article);
+---
+
+<BaseLayout
+  title={title.length > 34 ? title : `${title} | Anastasiia Kurdiukova`}
+  description={summary}
+  ogImage={ogImage?.src}
+  type="article"
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: published.toISOString(), author: { '@type': 'Person', name: 'Anastasiia Kurdiukova' } }}
+>
+  <article>
+    <header>
+      <p class="eyebrow">{topic}</p>
+      <h1>{title}</h1>
+      <p class="date"><time datetime={isoDate}>{date}</time></p>
+      <p class="lead">{summary}</p>
+    </header>
+    <div class="prose"><Content /></div>
+    <p><a class="link" href="/blog"><span aria-hidden="true">←</span> All articles on the Blog</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  article { max-width: 744px; margin: 0 auto; padding: 72px 32px 96px; }
+  header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--gold); }
+  h1 { font-size: 44px; line-height: 1.15; color: var(--navy); }
+  .date { font-size: 14px; color: var(--muted); }
+  .prose { margin-bottom: 48px; font-size: 18px; line-height: 1.7; }
+  .prose :global(> * + *) { margin-top: 20px; }
+  .prose :global(h2) { margin-top: 44px; font-size: 30px; color: var(--navy); }
+  .prose :global(h3) { margin-top: 32px; font-size: 23px; color: var(--navy); }
+  .prose :global(a) { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold-text); text-underline-offset: 3px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 24px; }
+  .prose :global(ul) { list-style: disc; }
+  .prose :global(blockquote) { padding-left: 24px; border-left: 2px solid var(--gold); font: 400 22px/1.5 var(--serif); color: var(--navy); }
+  @media (max-width: 720px) { article { padding: 40px 20px 56px; } h1 { font-size: 32px; } .prose { font-size: 17px; } }
+</style>

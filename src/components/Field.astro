@@ -1,0 +1,25 @@
+---
+interface Props {
+  name: string;
+  label: string;
+  optional?: boolean;
+}
+const { name, label, optional = false } = Astro.props;
+---
+
+<div class="field">
+  <label for={name}>{label} <span class:list={{ optional }}>({optional ? 'optional' : 'required'})</span></label>
+  <slot />
+  <p id={`${name}-error`} class="field-error" hidden></p>
+</div>
+
+<style>
+  .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  label { font-size: 14px; font-weight: 600; color: var(--navy); }
+  label span { color: var(--gold-text); }
+  label .optional { color: var(--muted); font-weight: 400; }
+  .field-error { font-size: 13px; color: var(--error); }
+  .field :global(:is(input, select, textarea)) { width: 100%; padding: 13px 14px; font: 16px/1.4 var(--sans); color: var(--ink); background: #fff; border: 1px solid #8f8670; border-radius: 2px; }
+  .field :global(textarea) { resize: vertical; }
+  .field :global([aria-invalid='true']) { border-color: var(--error); }
+</style>

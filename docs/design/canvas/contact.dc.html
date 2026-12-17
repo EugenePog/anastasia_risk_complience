@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact · Anastasiia Kurdiukova</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#17243A;background:#F7F6F2}
+a{color:inherit;text-decoration:none}a:hover{color:#D5AE67}
+.band{background:linear-gradient(90deg,rgba(7,16,34,.96),rgba(7,16,34,.72)),url(/_blob/d9870123c0b6cd7f642f56cdcbb025fe) center 85%/cover no-repeat}
+.fld{width:100%;box-sizing:border-box;padding:13px 14px;font:16px Inter,sans-serif;color:#17243A;background:#fff;border:1px solid #B9B09A;border-radius:2px}
+.fld:focus{outline:2px solid #D5AE67;outline-offset:1px;border-color:#0B1730}
+.fld[aria-invalid=true]{border-color:#B42318}
+.btn-gold{background:#D5AE67;color:#0B1730}.btn-gold:hover{background:#E4C489}
+a:focus-visible,button:focus-visible{outline:2px solid #D5AE67;outline-offset:3px}
+</style>
+</helmet>
+<div style="min-width: 0">
+<header style="background: #071022; border-bottom: 1px solid rgba(213,174,103,.25)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 14px; color: #F5F7FA"><span style="width: 2px; height: 34px; background: #D5AE67"></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 600">Anastasiia Kurdiukova</span><span style="font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #D5AE67">Risk &amp; Compliance Leader</span></span></a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 14px; font-weight: 500; color: #F5F7FA">
+<a href="Main.dc.html">Home</a><a href="Main.dc.html">Leadership &amp; Impact</a><a href="Main.dc.html">Expertise</a><a href="Main.dc.html">About</a><a href="Blog.dc.html">Blog</a>
+<a href="Contact.dc.html" aria-current="page" class="btn-gold" style="padding: 10px 20px; border-radius: 2px; font-weight: 600">Contact</a>
+</nav>
+</div>
+</header>
+<section class="band" style="color: #F5F7FA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 220px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 56px; line-height: 1.1">Contact</h1>
+<p style="margin: 0; font-family: 'Playfair Display', serif; font-size: 26px; line-height: 1.3">Get in touch</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: rgba(245,247,250,.86); max-width: 560px">Contact me about executive opportunities, speaking invitations or professional collaborations.</p>
+</div>
+</section>
+<section>
+<div style="max-width: 1200px; margin: -170px auto 0; padding: 0 32px 104px; display: flex; gap: 48px; flex-wrap: wrap; align-items: flex-start">
+<div style="flex: 999 1 600px; min-width: 0; background: #FFFFFF; border-top: 3px solid #D5AE67; box-shadow: 0 24px 60px rgba(11,23,48,.14); padding: 44px 44px 40px">
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 14px; padding: 40px 0; text-align: center; align-items: center">
+<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#8A6A2E" stroke-width="2"><circle cx="24" cy="24" r="22"></circle><path d="M14 25l7 7 13-15"></path></svg>
+<h2 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 28px; color: #0B1730">Message sent</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6">Thank you for getting in touch. Your message has been sent.</p>
+<button type="button" onClick="{{ reset }}" style="margin-top: 8px; background: transparent; border: 0; border-bottom: 1px solid #D5AE67; font: 600 14px Inter, sans-serif; color: #0B1730; cursor: pointer; padding: 4px 0">Send another message</button>
+</div>
+</sc-if>
+<sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
+<form noValidate onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="background: #FEF3F2; border: 1px solid #F3B8B2; color: #8A1C13; padding: 14px 16px; font-size: 15px; line-height: 1.5">Your message couldn’t be sent. Please try again or <a href="https://www.linkedin.com/" style="text-decoration: underline">connect with me on LinkedIn</a>.</div>
+</sc-if>
+<sc-if value="{{ hasErrors }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="background: #FEF3F2; border: 1px solid #F3B8B2; color: #8A1C13; padding: 14px 16px; font-size: 15px">Please complete the highlighted fields.</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="fn" style="font-size: 14px; font-weight: 600; color: #0B1730">First name <span style="color: #8A6A2E">(required)</span></label><input id="fn" class="fld" autoComplete="given-name" aria-invalid="{{ eFirst }}" onInput="{{ setFirst }}"><sc-if value="{{ eFirst }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B42318">Enter your first name.</span></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="ln" style="font-size: 14px; font-weight: 600; color: #0B1730">Last name <span style="color: #8A6A2E">(required)</span></label><input id="ln" class="fld" autoComplete="family-name" aria-invalid="{{ eLast }}" onInput="{{ setLast }}"><sc-if value="{{ eLast }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B42318">Enter your last name.</span></sc-if></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="em" style="font-size: 14px; font-weight: 600; color: #0B1730">Email address <span style="color: #8A6A2E">(required)</span></label><input id="em" type="email" class="fld" autoComplete="email" aria-invalid="{{ eEmail }}" onInput="{{ setEmail }}"><sc-if value="{{ eEmail }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B42318">Enter a valid email address.</span></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="org" style="font-size: 14px; font-weight: 600; color: #0B1730">Company or organisation <span style="color: #4A566B; font-weight: 400">(optional)</span></label><input id="org" class="fld" autoComplete="organization"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="tp" style="font-size: 14px; font-weight: 600; color: #0B1730">What are you getting in touch about? <span style="color: #8A6A2E">(required)</span></label>
+<select id="tp" class="fld" value="{{ topic }}" onChange="{{ setTopic }}" aria-invalid="{{ eTopic }}">
+<option value="">Select an option</option><option value="exec">Executive opportunity</option><option value="speaking">Speaking invitation</option><option value="collab">Professional collaboration</option><option value="other">Other</option>
+</select><sc-if value="{{ eTopic }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B42318">Choose what your message is about.</span></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="msg" style="font-size: 14px; font-weight: 600; color: #0B1730">Message <span style="color: #8A6A2E">(required)</span></label>
+<sc-if value="{{ isSpeaking }}" hint-placeholder-val="{{ false }}"><span id="hint" style="font-size: 14px; color: #17243A; background: #F7F1E3; border-left: 2px solid #D5AE67; padding: 10px 12px">For speaking invitations, please include the event date, audience and format if known.</span></sc-if>
+<textarea id="msg" class="fld" rows="6" aria-invalid="{{ eMsg }}" onInput="{{ setMsg }}" style="resize: vertical"></textarea><sc-if value="{{ eMsg }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #B42318">Enter your message.</span></sc-if></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="font-size: 13px; color: #4A566B">Protected by a spam check. Your details are used only to reply.</span>
+<button type="submit" class="btn-gold" style="border: 0; padding: 15px 32px; font: 600 15px Inter, sans-serif; border-radius: 2px; cursor: pointer">Send message</button>
+</div>
+</form>
+</sc-if>
+</div>
+<aside style="flex: 1 1 300px; min-width: 0; padding-top: 200px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #8A6A2E; font-weight: 600">Other ways to connect</span>
+<a href="https://www.linkedin.com/" style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #D9D2BF; font-size: 16px; font-weight: 500; color: #0B1730">Connect with me on LinkedIn <span aria-hidden="true">↗</span></a>
+<a href="https://www.instagram.com/pro_compliance/" style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #D9D2BF; font-size: 16px; font-weight: 500; color: #0B1730">Follow @pro_compliance on Instagram <span aria-hidden="true">↗</span></a></div>
+<div style="background: #0B1730; color: #F5F7FA; padding: 28px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #D5AE67; font-weight: 600">About · Speaking</span><p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(245,247,250,.85)">Talks for boards, executive teams and risk, compliance and transformation leaders.</p><a href="Main.dc.html" style="font-size: 14px; font-weight: 600; color: #D5AE67">See speaking topics in About →</a></div>
+</aside>
+</div>
+</section>
+<footer style="background: #071022; color: rgba(245,247,250,.75)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px">
+<span style="font-family: 'Playfair Display', serif; font-size: 18px; color: #F5F7FA">Anastasiia Kurdiukova</span>
+<nav aria-label="Footer" style="display: flex; gap: 22px; flex-wrap: wrap"><a href="Main.dc.html">Home</a><a href="Main.dc.html">Leadership &amp; Impact</a><a href="Main.dc.html">Expertise</a><a href="Main.dc.html">About</a><a href="Blog.dc.html">Blog</a><a href="Contact.dc.html">Contact</a></nav>
+<span>© 2026</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fromSpeaking":{"editor":"boolean","default":false,"section":"Prototype"},"simulateFailure":{"editor":"boolean","default":false,"section":"Prototype"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.v = { first: '', last: '', email: '', msg: '' }; this.state = { topic: null, errors: null, sent: false, failed: false }; }
+  renderVals() {
+    const topic = this.state.topic ?? (this.props.fromSpeaking ? 'speaking' : '');
+    const e = this.state.errors || {};
+    const setV = (k) => (ev) => { this.v[k] = ev.target.value; };
+    return {
+      topic,
+      isSpeaking: topic === 'speaking',
+      sent: this.state.sent,
+      showForm: !this.state.sent,
+      failed: this.state.failed,
+      hasErrors: !!this.state.errors && Object.values(e).some(Boolean),
+      eFirst: !!e.first, eLast: !!e.last, eEmail: !!e.email, eTopic: !!e.topic, eMsg: !!e.msg,
+      setFirst: setV('first'), setLast: setV('last'), setEmail: setV('email'), setMsg: setV('msg'),
+      setTopic: (ev) => this.setState({ topic: ev.target.value }),
+      reset: () => { this.v = { first: '', last: '', email: '', msg: '' }; this.setState({ sent: false, failed: false, errors: null, topic: null }); },
+      submit: (ev) => {
+        ev.preventDefault();
+        const v = this.v;
+        const errors = { first: !v.first.trim(), last: !v.last.trim(), email: !/^\S+@\S+\.\S+$/.test(v.email), topic: !topic, msg: !v.msg.trim() };
+        if (Object.values(errors).some(Boolean)) { this.setState({ errors, failed: false }); return; }
+        if (this.props.simulateFailure) { this.setState({ errors: null, failed: true }); return; }
+        this.setState({ errors: null, failed: false, sent: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

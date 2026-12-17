@@ -1,0 +1,80 @@
+/* Tokens: docs/design/style-guide.md */
+:root {
+  --navy-deep: #071022;
+  --navy: #0b1730;
+  --gold: #d5ae67; /* on navy only, never text on light */
+  --gold-hover: #e4c489;
+  --gold-text: #8a6a2e;
+  --off-white: #f7f6f2;
+  --ink: #17243a;
+  --light: #f5f7fa;
+  --light-soft: rgba(245, 247, 250, 0.85);
+  --muted: #4a566b;
+  --error: #b42318;
+  --line: #d9d2bf;
+  --card-line: #e2dccb;
+  --gold-line: rgba(213, 174, 103, 0.3);
+  --serif: 'Playfair Display Variable', Georgia, serif;
+  --sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+/* Spacing of one element must not leak into the stacks and grids inside it. */
+@property --gap { syntax: '*'; inherits: false; }
+@property --min { syntax: '*'; inherits: false; }
+
+*, *::before, *::after { box-sizing: border-box; }
+/* Playfair's default old-style 0 reads as the letter o. !important because every `font` shorthand resets this. */
+* { font-variant-numeric: lining-nums !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--off-white); }
+h1, h2, h3, h4, p, ul, dl, dd, blockquote { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.2; text-wrap: balance; }
+h1, h2, h3, h4, p, a, span, strong { overflow-wrap: break-word; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--gold-text); }
+.dark a:hover { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* Gold alone is 1.9:1 on light backgrounds, so add a navy ring there. */
+:not(.dark *):focus-visible { box-shadow: 0 0 0 3px var(--navy); }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 1264px; margin: 0 auto; padding-inline: 32px; }
+.section { padding-block: 104px; }
+.dark { color: var(--light); }
+.navy { background: var(--navy); }
+.stack { display: flex; flex-direction: column; gap: var(--gap, 16px); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 300px)), 1fr)); gap: var(--gap, 28px); }
+
+.h2 { font-size: 42px; line-height: 1.15; color: var(--navy); }
+.lead { font-family: var(--serif); font-size: 24px; line-height: 1.35; color: var(--navy); }
+.dark .h2, .dark .lead { color: inherit; }
+.eyebrow { font: 600 12px/1.5 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-text); }
+.dark .eyebrow { color: var(--gold); }
+.soft { color: var(--light-soft); }
+
+.btn { display: inline-block; padding: 15px 28px; border: 1px solid transparent; border-radius: 2px; font: 600 15px/1.3 var(--sans); text-align: center; cursor: pointer; }
+.btn-gold, .dark .btn-gold:hover { background: var(--gold); color: var(--navy); }
+.btn-gold:hover, .dark .btn-gold:hover { background: var(--gold-hover); color: var(--navy); }
+.btn-line { border-color: rgba(245, 247, 250, 0.55); color: var(--light); font-weight: 500; }
+.btn-line:hover { border-color: var(--gold); }
+.link { font-size: 15px; font-weight: 600; color: var(--navy); border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+.card { background: #fff; transition: box-shadow 0.2s; }
+.card:hover { box-shadow: 0 18px 40px rgba(11, 23, 48, 0.12); }
+
+.skip { position: absolute; left: 16px; top: -80px; z-index: 10; background: var(--gold); color: var(--navy); padding: 12px 20px; font-weight: 600; }
+.skip:focus { top: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .wrap { padding-inline: 20px; }
+  .section { padding-block: 48px; }
+  .h2 { font-size: 30px; line-height: 1.2; }
+  .lead { font-size: 20px; }
+  .actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
