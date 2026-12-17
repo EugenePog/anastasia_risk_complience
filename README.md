@@ -1,4 +1,4 @@
-# Anastasiia Kurdiukova · Executive portfolio
+# Anastasiia Kurdiukova · Executive portfolio website
 
 English-language executive portfolio site for Anastasiia Kurdiukova, Risk & Compliance Leader (AI governance, risk management, compliance transformation).
 
