@@ -9,7 +9,7 @@ Status: implemented. Versions checked Dec 2026: astro 7.5, @astrojs/cloudflare 1
 | Fast, indexable portfolio | Astro renders static HTML with near-zero JavaScript; good Core Web Vitals and SEO out of the box. |
 | Owner can add/edit blog posts without changing layouts | Keystatic gives a browser admin at `/keystatic` with forms for each post. Layouts live in code and are never touched by edits. |
 | Store title, slug, date, category, summary, body **or** external URL, social preview metadata | Astro content collection with a typed (Zod) schema; Keystatic writes Markdoc/MDX + frontmatter into the repo that matches it. |
-| Show only articles with working destinations; LinkedIn articles link out | `externalUrl` field: if set, the card links out and no `/blog/{slug}` page is generated. |
+| Articles can be read on the site, with the LinkedIn original credited | Every article has a page at `/insights/{slug}`; `originalUrl` adds the credit. |
 | Unique title/description per route, social previews, sitemap | Per-page `<head>` props, `@astrojs/sitemap`. |
 | Compressed, responsive, deferred images | `astro:assets` `<Image>`/`<Picture>` (AVIF/WebP, `srcset`, lazy loading). |
 | Server-side form handler, spam check, rate limit, secrets out of the browser, Reply-To visitor | An on-demand Astro endpoint (`/api/contact`) running in the same Cloudflare Worker: server validation, Turnstile, rate limiting, send via Resend (or Postmark) with Reply-To; success shown only after the mail API accepts. |
@@ -29,8 +29,8 @@ Status: implemented. Versions checked Dec 2026: astro 7.5, @astrojs/cloudflare 1
 - **Hosting/DNS:** one Cloudflare Worker with static assets via `@astrojs/cloudflare` v15 (configured in `cloudflare.config.ts`, deployed with the new `cf` CLI, not Wrangler). Free tier, HTTPS. GitHub Actions tests every pull request and deploys each merge to `main`. Details: `.claude/skills/cloudflare-deploy/`.
 - **Analytics:** Cloudflare Web Analytics or Plausible; cookieless, no consent banner needed.
 - **Styling:** plain CSS with custom properties from `design/style-guide.md` (Tailwind v4 acceptable if preferred). Fonts self-hosted via Fontsource.
-- **Content model:** collections for `articles`, `cases`, `talks`, `timeline` (YAML/JSON for the last three) so copy edits never touch components.
-- **QA:** Playwright smoke tests (anchors, menu, `?topic=speaking`, form success/error paths), axe accessibility checks, Lighthouse CI.
+- **Content model:** collections for `articles`, `cases`, `initiatives`, `expertise`, `talks`, `timeline` (YAML for all but articles) so copy edits never touch components.
+- **QA:** Playwright smoke tests (anchors, menu, `?type=speaking`, form success/error paths), axe accessibility checks, Lighthouse CI.
 
 ## Alternative
 Next.js on Vercel with Sanity CMS: more flexible (previews, rich editorial workflows) but heavier, more services and more JavaScript than this portfolio needs.

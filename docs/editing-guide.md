@@ -1,14 +1,24 @@
 # Editing the site
 
-## Add a blog article
+## Add an article
 1. Open the editor: `https://yourdomain.com/keystatic` (sign in with GitHub), or run `npm run cms` and open <http://127.0.0.1:4321/keystatic>.
-2. Choose **Blog articles → Add**.
-3. Fill in the title, date, topic and a one-sentence takeaway of 20 to 200 characters.
-4. For a LinkedIn article, paste its link. For an article on this site, leave the link empty and write the text.
-5. Untick **Draft** and save.
+2. Choose **Insights articles → Add**.
+3. Fill in the title, publication date, topic and a one-sentence takeaway of 20 to 200 characters.
+4. Paste the full text. For an article first published on LinkedIn, keep its original date and add its link; the page credits it.
+5. If you like, choose a related case and a cover image.
+6. Untick **Draft** and save.
 
 Online, saving publishes the change in a few minutes. With `npm run cms`, the change is a file on the computer and goes live once it is merged into `main`.
 
-If an article has neither a link nor any text, the site refuses to publish and the previous version stays online.
+An article without text stops the publishing, and the previous version stays online.
 
-Case studies, talks and professional experience are edited the same way. The other homepage text is in `src/pages/index.astro`.
+## Change other content
+| In the editor | Where it shows |
+|---|---|
+| Case studies | Homepage, Leadership & Impact, and the page of each case |
+| Strategic initiatives | Leadership & Impact. An empty headline shows the figure of its case |
+| Expertise | Homepage (short) and Expertise |
+| Speaking topics | Speaking |
+| Career timeline | About |
+
+Years of experience, the homepage metrics and the menu are in `src/config/site.ts`. Other page text is in `src/pages`.

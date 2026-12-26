@@ -1,0 +1,20 @@
+title: "Financial Risk Mitigation & Fraud Prevention"
+shortTitle: "Payment fraud prevention"
+organisation: "Booking.com"
+context: ""
+period: "2022–Feb 2026"
+status: "completed"
+placement: "flagship"
+order: 2
+figure: "~€20M"
+figureLabel: "Estimated fraud losses prevented"
+summary: "Strengthening payment risk controls, contributing to estimated loss avoidance of approximately €20 million."
+challenge: ""
+mandate:
+  - "Helped improve payment and fraud prevention controls to address potential losses in customer-service operations."
+approach: []
+impact:
+  - "Strengthening payment risk controls, contributing to estimated loss avoidance of approximately €20 million."
+  - "The estimate reflects projected exposure."
+evidence: []
+related: ["responsible-ai-customer-service", "financial-crime-governance"]

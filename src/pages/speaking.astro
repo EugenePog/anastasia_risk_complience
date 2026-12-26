@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Portrait from '../components/Portrait.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getTalks } from '../lib/content';
+import { speakerKit } from '../lib/downloads';
+import { experience } from '../config/site';
+
+// TODO(confirm): takeaways of each talk (src/content/talks), availability and speaking formats. Formats, past events
+// and organiser quotes are left out until they are verified.
+const talks = await getTalks();
+---
+
+<BaseLayout
+  title="Speaking | Anastasiia Kurdiukova"
+  description="Speaking topics by Anastasiia Kurdiukova on AI risk, enterprise risk, business transformation and corporate integrity, with audience and takeaways."
+>
+  <PageHead title="Speaking" lead="Practical perspectives on AI governance, enterprise risk, resilience and corporate integrity.">
+    <p class="soft">I speak to leadership teams, boards and conference audiences about the decisions behind responsible AI adoption, effective controls and cross-border integration.</p>
+    <div class="buttons actions jump">
+      <a href="/contact?type=speaking" class="btn btn-gold">Invite me to speak</a>
+      {speakerKit && <a href={speakerKit} class="btn btn-line" download>Download speaker kit</a>}
+    </div>
+  </PageHead>
+
+  <section aria-labelledby="topics-h">
+    <div class="wrap section stack" style="--gap: 40px">
+      <h2 id="topics-h" class="h2">Signature topics</h2>
+      <div class="two">
+        {talks.map(({ data }) => (
+          <article class="card talk">
+            <p class="eyebrow">For {data.audience.charAt(0).toLowerCase() + data.audience.slice(1)}</p>
+            <h3>{data.title}</h3>
+            <h4>Takeaways</h4>
+            <ul>{data.takeaways.map((text) => <li>{text}</li>)}</ul>
+            {data.case && <p class="case"><a href={`/leadership/${data.case.id}`}>Related case<span class="sr-only"> for {data.title}</span> <span aria-hidden="true">→</span></a></p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="white" aria-labelledby="bio-h">
+    <div class="wrap section bio">
+      <div class="stack" style="--gap: 20px">
+        <h2 id="bio-h" class="h2">Speaker biography</h2>
+        <p>Anastasiia Kurdiukova is an international risk and governance leader with {experience} years of experience across global technology, financial services and legal practice. She leads risk governance for global B2B integration at Booking.com. Previously, she served on the Executive Committee of Mercedes-Benz Bank as Head of Compliance &amp; Information Security and built a risk and compliance function from the ground up at SberMarket. She is also the founder of Playroom Nearby.</p>
+        <p><a class="link" href="/about">More about Anastasiia <span aria-hidden="true">→</span></a></p>
+      </div>
+      <Portrait />
+    </div>
+  </section>
+
+  <CtaBand title="Invite me to speak" text="For speaking invitations, please include the event date, audience and format if known." href="/contact?type=speaking" label="Invite me to speak" />
+</BaseLayout>
+
+<style>
+  .jump { margin-top: 12px; }
+  .talk { padding: 36px 32px; display: flex; flex-direction: column; gap: 14px; border-top: 3px solid var(--gold); }
+  .talk .eyebrow { letter-spacing: 0.12em; }
+  h3 { font-size: 25px; color: var(--navy); }
+  h4 { margin-top: 6px; font: 600 15px/1.5 var(--sans); color: var(--navy); }
+  li { position: relative; padding: 4px 0 4px 22px; font-size: 16px; line-height: 1.5; }
+  li::before { content: ''; position: absolute; left: 0; top: 16px; width: 10px; height: 1px; background: var(--gold-text); }
+  .case { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--gold-text); }
+  .case a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .bio { display: flex; justify-content: space-between; gap: 48px 72px; }
+  .bio .stack { max-width: 760px; }
+  @media (max-width: 860px) { .bio { flex-direction: column; } }
+  @media (max-width: 720px) { .talk { padding: 26px 22px; } h3 { font-size: 21px; } }
+</style>

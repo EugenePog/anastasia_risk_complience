@@ -1,10 +1,25 @@
-title: "Aligning risk ownership during a global B2B integration"
+title: "Leading Risk Governance Through Global Business Integration"
+shortTitle: "Global B2B risk governance"
 organisation: "Booking.com"
-context: "Global B2B"
-placement: "featured"
-order: 1
-figure: "1 view"
-figureLabel: "consolidated risk register for leadership"
-remit: "Risk work for a cross-brand B2B integration."
-action: "Directs workstream assessments, brings material exposures to leadership and builds controls into the integration design."
-outcome: "Leadership sees business impacts, mitigation priorities and accountable owners in one place. Ongoing."
+context: "Global B2B business division"
+period: "Mar 2026–present"
+status: "ongoing"
+placement: "current"
+order: 5
+figure: ""
+figureLabel: ""
+summary: "Lead risk governance activities supporting global B2B integration."
+challenge: "Governing a complex cross-brand business integration while maintaining effective risk oversight, SOX and DMA compliance, operational continuity and clear accountability."
+mandate:
+  - "Lead risk governance activities supporting global B2B integration, embedding risk considerations into transformation planning and leadership decision-making."
+  - "The mandate covers risk governance, not ownership of the overall integration."
+approach:
+  - "Coordinate risk assessments across integration workstreams."
+  - "Identify material and emerging risks, business impacts and cross-functional dependencies."
+  - "Align risk ownership, mitigation priorities and escalation mechanisms."
+  - "Embed internal control considerations into the integration design."
+  - "Establish consolidated risk visibility for leadership."
+impact:
+  - "Enable risk-informed leadership decisions, strengthen accountability across integration workstreams and support a more controlled and resilient business transformation."
+evidence: []
+related: ["responsible-ai-customer-service", "risk-function-from-scratch"]

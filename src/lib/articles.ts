@@ -12,19 +12,9 @@ export async function getArticles(): Promise<Article[]> {
   return articles.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-/** Newest first, with the AI Risk Series ahead of the other topics. */
-export async function getArticlesSeriesFirst(): Promise<Article[]> {
-  const rank = (a: Article) => Number(a.data.category !== 'ai-risk-series');
-  return (await getArticles()).sort((a, b) => rank(a) - rank(b));
-}
-
 export function describe({ id, data }: Article) {
-  const external = Boolean(data.externalUrl);
-  const onLinkedIn = external && /(^|\.)linkedin\.com$/.test(new URL(data.externalUrl!).hostname);
   return {
-    href: data.externalUrl ?? `/blog/${id}`,
-    external,
-    destination: onLinkedIn ? 'LinkedIn' : external ? 'External site' : 'On this site',
+    href: `/insights/${id}`,
     topic: categories[data.category],
     date: data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }),
     isoDate: data.date.toISOString().slice(0, 10),

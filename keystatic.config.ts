@@ -3,6 +3,13 @@ import { collection, config, fields } from '@keystatic/core';
 
 const required = { validation: { isRequired: true } } as const;
 const order = fields.integer({ label: 'Order (lowest first)', ...required });
+const title = () => fields.slug({ name: { label: 'Title', ...required } });
+const longText = (label: string) => fields.text({ label, multiline: true, ...required });
+const list = (label: string, item = 'Point') =>
+  fields.array(fields.text({ label: item, multiline: true, ...required }), { label, itemLabel: (props) => props.value });
+const relatedCase = (label: string) => fields.relationship({ label, collection: 'cases' });
+const caseList = (label: string) =>
+  fields.array(fields.relationship({ label: 'Case', collection: 'cases', ...required }), { label, itemLabel: (props) => props.value ?? '' });
 
 export default config({
   storage: import.meta.env.PROD
@@ -11,23 +18,23 @@ export default config({
   ui: { brand: { name: 'Anastasiia Kurdiukova' } },
   collections: {
     articles: collection({
-      label: 'Blog articles',
+      label: 'Insights articles',
       slugField: 'title',
       path: 'src/content/articles/*',
       format: { contentField: 'body' },
       entryLayout: 'content',
       columns: ['title', 'date'],
       schema: {
-        title: fields.slug({ name: { label: 'Title', ...required } }),
-        date: fields.date({ label: 'Date', ...required }),
+        title: title(),
+        date: fields.date({ label: 'Publication date', description: 'For a LinkedIn article, its original date', ...required }),
         category: fields.select({
           label: 'Topic',
           options: [
-            { label: 'AI Risk Series', value: 'ai-risk-series' },
-            { label: 'Enterprise risk & controls', value: 'enterprise-risk-controls' },
-            { label: 'Ethics & compliance', value: 'ethics-compliance' },
+            { label: 'Responsible AI (including the AI Risk Series)', value: 'responsible-ai' },
+            { label: 'Enterprise Risk', value: 'enterprise-risk' },
+            { label: 'Leadership & Integrity', value: 'leadership-integrity' },
           ],
-          defaultValue: 'ai-risk-series',
+          defaultValue: 'responsible-ai',
         }),
         summary: fields.text({
           label: 'One-sentence takeaway',
@@ -35,17 +42,15 @@ export default config({
           multiline: true,
           validation: { length: { min: 20, max: 200 } },
         }),
-        externalUrl: fields.url({
-          label: 'LinkedIn link',
-          description: 'Paste the https:// link of the LinkedIn article. Leave empty for an article on this site.',
+        originalUrl: fields.url({
+          label: 'Original LinkedIn link (optional)',
+          description: 'If the article was first published on LinkedIn, paste its https:// link. It is credited under the text.',
         }),
-        ogImage: fields.image({
-          label: 'Social preview image (optional)',
-          directory: 'src/assets/og',
-          publicPath: '../../assets/og/',
-        }),
+        case: relatedCase('Related case (optional)'),
+        cover: fields.image({ label: 'Cover image (optional)', directory: 'src/assets/covers', publicPath: '../../assets/covers/' }),
+        ogImage: fields.image({ label: 'Social preview image (optional)', directory: 'src/assets/og', publicPath: '../../assets/og/' }),
         draft: fields.checkbox({ label: 'Draft (hidden on the live site)', defaultValue: false }),
-        body: fields.markdoc({ label: 'Text (only for articles on this site)' }),
+        body: fields.markdoc({ label: 'Text' }),
       },
     }),
     cases: collection({
@@ -55,56 +60,108 @@ export default config({
       format: { data: 'yaml' },
       columns: ['title', 'organisation'],
       schema: {
-        title: fields.slug({ name: { label: 'Title', ...required } }),
-        organisation: fields.text({ label: 'Organisation', ...required }),
+        title: title(),
+        shortTitle: fields.text({ label: 'Short title for links and browser tabs (up to 36 characters)', validation: { length: { min: 1, max: 36 } } }),
+        organisation: fields.text({ label: 'Organisation', description: 'Use a sector description if the name is confidential', ...required }),
         context: fields.text({ label: 'Context after the organisation name' }),
+        period: fields.text({ label: 'Role period' }),
+        status: fields.select({
+          label: 'Status',
+          options: [
+            { label: 'Completed', value: 'completed' },
+            { label: 'Ongoing', value: 'ongoing' },
+          ],
+          defaultValue: 'completed',
+        }),
         placement: fields.select({
           label: 'Where it shows',
           options: [
-            { label: 'Large card', value: 'featured' },
-            { label: 'Supporting strip', value: 'supporting' },
-            { label: '“More selected work” list', value: 'list' },
+            { label: 'Flagship card (homepage and Leadership & Impact)', value: 'flagship' },
+            { label: 'Current transformation', value: 'current' },
+            { label: 'Case list', value: 'index' },
           ],
-          defaultValue: 'list',
+          defaultValue: 'index',
         }),
         order,
-        figure: fields.text({ label: 'Headline figure or phrase', ...required }),
+        figure: fields.text({ label: 'Headline figure or phrase' }),
         figureLabel: fields.text({ label: 'What the figure means' }),
-        remit: fields.text({ label: 'Remit', multiline: true }),
-        action: fields.text({ label: 'Action', multiline: true }),
-        outcome: fields.text({ label: 'Outcome', multiline: true }),
+        summary: fields.text({ label: 'Short summary (up to 155 characters)', multiline: true, validation: { length: { min: 1, max: 155 } } }),
+        challenge: fields.text({ label: 'Business challenge', multiline: true }),
+        mandate: list('Leadership mandate', 'Paragraph'),
+        approach: list('Strategic approach'),
+        impact: list('Business impact'),
+        evidence: fields.array(
+          fields.object({ figure: fields.text({ label: 'Figure', ...required }), label: fields.text({ label: 'What it means', ...required }) }),
+          { label: 'Supporting figures', itemLabel: (props) => props.fields.figure.value },
+        ),
+        related: caseList('Related cases'),
+      },
+    }),
+    initiatives: collection({
+      label: 'Strategic initiatives',
+      slugField: 'title',
+      path: 'src/content/initiatives/*',
+      format: { data: 'yaml' },
+      schema: {
+        title: title(),
+        order,
+        achievements: fields.array(
+          fields.object({
+            organisation: fields.text({ label: 'Organisation', ...required }),
+            headline: fields.text({ label: 'Headline', description: 'Leave empty to show the headline figure of the case' }),
+            case: relatedCase('Case it links to'),
+          }),
+          { label: 'Achievements', itemLabel: (props) => props.fields.organisation.value },
+        ),
+        text: longText('Description'),
+        tags: list('Tags (three at most)', 'Tag'),
+      },
+    }),
+    expertise: collection({
+      label: 'Expertise',
+      slugField: 'title',
+      path: 'src/content/expertise/*',
+      format: { data: 'yaml' },
+      schema: {
+        title: title(),
+        label: fields.text({ label: 'Small label above the title', ...required }),
+        order,
+        summary: longText('Summary'),
+        capabilities: list('Core capabilities (3 to 5)', 'Capability'),
+        value: longText('Business value'),
+        case: fields.relationship({ label: 'Supporting case', collection: 'cases', ...required }),
       },
     }),
     talks: collection({
-      label: 'Talks',
+      label: 'Speaking topics',
       slugField: 'title',
       path: 'src/content/talks/*',
       format: { data: 'yaml' },
       schema: {
-        title: fields.slug({ name: { label: 'Title', ...required } }),
+        title: title(),
         audience: fields.text({ label: 'Audience', ...required }),
-        summary: fields.text({ label: 'Summary', multiline: true, ...required }),
+        takeaways: list('Takeaways (2 or 3)', 'Takeaway'),
+        case: relatedCase('Related case (optional)'),
         order,
       },
     }),
     timeline: collection({
-      label: 'Professional experience',
+      label: 'Career timeline',
       slugField: 'organisation',
       path: 'src/content/timeline/*',
       format: { data: 'yaml' },
       schema: {
         organisation: fields.slug({ name: { label: 'Organisation', ...required } }),
         period: fields.text({ label: 'Period', ...required }),
+        headline: fields.text({ label: 'Headline', ...required }),
+        current: fields.checkbox({ label: 'Current role' }),
         order,
-        linkToCases: fields.checkbox({ label: 'Show “Related cases” link' }),
         roles: fields.array(
-          fields.object({
-            title: fields.text({ label: 'Role', ...required }),
-            dates: fields.text({ label: 'Dates (optional)' }),
-            text: fields.text({ label: 'Description', multiline: true, ...required }),
-          }),
+          fields.object({ title: fields.text({ label: 'Role', ...required }), dates: fields.text({ label: 'Dates (optional)' }) }),
           { label: 'Roles', itemLabel: (props) => props.fields.title.value },
         ),
+        text: longText('Description'),
+        cases: caseList('Related cases'),
       },
     }),
   },

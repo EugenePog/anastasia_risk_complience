@@ -1,8 +1,11 @@
 organisation: "SberMarket"
-period: "2021 – 2022"
+period: "2021–2022"
+headline: "Building Governance Capabilities from the Ground Up"
+current: false
 order: 2
-linkToCases: false
 roles:
   - title: "Head of Risk Management & Compliance"
     dates: ""
-    text: "Built the platform’s risk and compliance function and embedded assessments, controls and reporting into operations."
+text: "Established a risk and compliance function from scratch during a period of significant geopolitical and regulatory uncertainty."
+cases:
+  - "risk-function-from-scratch"

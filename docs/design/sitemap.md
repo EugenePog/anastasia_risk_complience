@@ -1,45 +1,27 @@
 # Sitemap and page structure
 
-Full detail and rationale: `design-brief.md` §2. Copy: `../requirements/personal-website-structure.md`.
+Source: `../requirements/website-upgrade-developer-requirements.md` (December 2026 upgrade). It replaces the one-page structure of the first version.
 
-```
-/                       Homepage (one long page with anchors)
-├─ #top                 Home (hero)
-├─ #impact              Leadership & Impact
-├─ #expertise           How I help + Core expertise
-├─ #about               Bio, #experience timeline, education & credentials, founder note, speaking
-│  ├─ #experience
-│  └─ #speaking         3 talks, speaker bio (3rd person), enquiry button
-/blog                   Blog index (AI Risk Series first, topic filters)
-/blog/{slug}            Article template (own articles only; LinkedIn items link out)
-/contact                Contact form
-/contact?topic=speaking Preselects "Speaking invitation" + event hint
-```
+| Menu label | Address | H1 | Contents |
+|---|---|---|---|
+| Home | `/` | Risk leadership for global businesses navigating complexity. | Hero, employers, 6 linked metrics, 4 flagship cases, short expertise, About teaser, 3 articles, Who I Work With, contact |
+| Leadership & Impact | `/leadership` | Leadership & Impact | 4 flagship cases, the current transformation, other cases, `#initiatives` (11 cards) |
+| | `/leadership/{slug}` | Case title | Challenge, mandate, approach, impact, status, related cases |
+| Expertise | `/expertise` | Expertise | 6 equal cards, 3 x 2 on desktop |
+| About | `/about` | About Anastasiia | Story, philosophy, `#experience` timeline, education, founder card, CV when supplied |
+| Speaking | `/speaking` | Speaking | 6 topics with audience and takeaways, biography, speaker kit when supplied |
+| Insights | `/insights` | Insights | Articles with topic filter |
+| | `/insights/{slug}` | Article title | Byline, text, original link, related case and articles |
+| Contact | `/contact` | Contact | Form with three enquiry types |
 
-## Header
-Wordmark → `/`. Menu: Home (`/`), Leadership & Impact (`/#impact`), Expertise (`/#expertise`), About (`/#about`), Blog (`/blog`), Contact (button, `/contact`). On subpages, section links resolve to homepage anchors. Speaking is merged into About (decision 16 Dec 2026): no menu item, but `/#speaking` stays a working deep link.
+Naming rule: the H1 of a page starts with its menu label. The current item has `aria-current`.
 
-## Naming rule
-(Decision 16 Dec 2026.) Navigation naming is 1:1: every menu label is exactly the H1 (page) or H2 (homepage section) it points to, with a descriptive line under it: Home, Leadership & Impact, Expertise, About, Blog, Contact. The current item is gold with an underline (`aria-current`).
+## Enquiry links
+`/contact?type=exec`, `?type=speaking` (also shows the event fields), `?type=collab`. The older `?topic=` works too.
 
-| Menu label | Target | Heading on target |
-|---|---|---|
-| Home | `/` | hero H1 (Home is the page itself) |
-| Leadership & Impact | `/#impact` | H2 "Leadership & Impact" |
-| Expertise | `/#expertise` | H2 "Expertise" |
-| About | `/#about` | H2 "About" (contains #experience and #speaking) |
-| Blog | `/blog` | H1 "Blog"; homepage preview H2 "Blog" |
-| Contact | `/contact` | H1 "Contact"; homepage band H2 "Contact" |
-
-## Homepage section order
-1. Header
-2. Hero: eyebrow, H1 "Risk leadership for global businesses in transition", intro, buttons (View leadership & impact → `#impact`, Get in touch → `/contact`), circular portrait, script name
-3. Career highlights bar: Booking.com, J.P. Morgan, Mercedes-Benz Bank, Air France–KLM (as text) + 3 metrics
-4. `#impact`: lead cases 01 Booking.com B2B, 03 SberMarket, 07 Mercedes-Benz Bank; Dorma supporting strip (46%); "More selected work" list (02, 04, 05, 06, 08, 09, KLM.ru)
-5. `#expertise`: 4 situations beside 5 expertise areas
-6. `#about`: bio → `#experience` → credentials & founder → `#speaking` sub-block (skyline background)
-7. Blog preview (H2 "Blog"): 3 latest + "View all articles on the Blog"
-8. Contact CTA band, footer (nav repeat, LinkedIn, Instagram @pro_compliance)
+## Old addresses that keep working
+- `/blog` and `/blog/{slug}` redirect to `/insights` (`public/_redirects`).
+- `/#impact`, `/#expertise`, `/#about`, `/#experience` and `/#speaking` are still on the homepage and lead on to the full pages.
 
 ## Per-route SEO
-Each route needs a unique `<title>` (<60 chars), meta description (<155 chars), Open Graph image, and an entry in `sitemap.xml`.
+Each route needs a unique `<title>` (60 characters or fewer), a meta description (155 or fewer; the homepage uses the longer text from the upgrade document), an Open Graph image and an entry in the sitemap.

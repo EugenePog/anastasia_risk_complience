@@ -1,0 +1,79 @@
+---
+import { Picture } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { describe, getArticles } from '../../lib/articles';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => {
+    if (!article.body?.trim()) throw new Error(`"${article.data.title}" has no text. Add it, or tick Draft.`);
+    // Same topic first, then the newest others.
+    const others = articles.filter((other) => other.id !== article.id);
+    const sameTopic = (other: typeof article) => Number(other.data.category === article.data.category);
+    const related = others.sort((x, y) => sameTopic(y) - sameTopic(x)).slice(0, 2);
+    return { params: { slug: article.id }, props: { article, related } };
+  });
+}
+
+const { article, related } = Astro.props;
+const { title, summary, cover, ogImage, originalUrl, date: published } = article.data;
+const { topic, date, isoDate } = describe(article);
+const { Content } = await render(article);
+const source = article.data.case && (await getEntry(article.data.case));
+---
+
+<BaseLayout
+  title={title.length > 34 ? title : `${title} | Anastasiia Kurdiukova`}
+  description={summary}
+  ogImage={(ogImage ?? cover)?.src}
+  type="article"
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: title, datePublished: published.toISOString(), author: { '@type': 'Person', name: site.name, url: new URL('/about', Astro.site).href } }}
+>
+  <article>
+    <header>
+      <p class="eyebrow">{topic}</p>
+      <h1>{title}</h1>
+      <p class="date">By <a href="/about">{site.name}</a> · <time datetime={isoDate}>{date}</time></p>
+      <p class="lead">{summary}</p>
+    </header>
+    {cover && <Picture src={cover} formats={['avif', 'webp']} widths={[680, 1360]} sizes="(max-width: 744px) 100vw, 680px" alt="" class="cover" />}
+    <div class="prose"><Content /></div>
+    {originalUrl && <p class="source">First published on <a href={originalUrl}>LinkedIn <span aria-hidden="true">↗</span></a></p>}
+    {source && <p class="source">Related case: <a href={`/leadership/${source.id}`}>{source.data.shortTitle}, {source.data.organisation}</a></p>}
+    <p class="back"><a class="link" href="/insights"><span aria-hidden="true">←</span> All insights</a></p>
+  </article>
+  {related.length > 0 && (
+    <section class="wrap related stack" style="--gap: 24px" aria-labelledby="related-h">
+      <h2 id="related-h" class="h2">Related articles</h2>
+      <div class="two">{related.map((other) => <ArticleCard article={other} />)}</div>
+    </section>
+  )}
+  <CtaBand title="Speaking" text="Practical perspectives on AI governance, enterprise risk, resilience and corporate integrity." href="/speaking" label="Explore speaking topics">
+    <a href="/contact" class="btn btn-line">Get in touch</a>
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  article { max-width: 744px; margin: 0 auto; padding: 72px 32px 96px; }
+  header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px; margin-bottom: 32px; border-bottom: 1px solid var(--gold); }
+  h1 { font-size: 44px; line-height: 1.15; color: var(--navy); }
+  .date { font-size: 14px; color: var(--muted); }
+  .date a, .source a { text-decoration: underline; text-underline-offset: 3px; }
+  article :global(.cover) { width: 100%; margin-bottom: 32px; }
+  .source { margin-bottom: 12px; font-size: 15px; }
+  .back { margin-top: 32px; }
+  .related { padding-bottom: 96px; }
+  .prose { margin-bottom: 40px; font-size: 18px; line-height: 1.7; }
+  .prose :global(> * + *) { margin-top: 20px; }
+  .prose :global(h2) { margin-top: 44px; font-size: 30px; color: var(--navy); }
+  .prose :global(h3) { margin-top: 32px; font-size: 23px; color: var(--navy); }
+  .prose :global(a) { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold-text); text-underline-offset: 3px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 24px; }
+  .prose :global(ul) { list-style: disc; }
+  .prose :global(blockquote) { padding-left: 24px; border-left: 2px solid var(--gold); font: 400 22px/1.5 var(--serif); color: var(--navy); }
+  @media (max-width: 720px) { article { padding: 40px 20px 56px; } .related { padding-bottom: 56px; } h1 { font-size: 32px; } .prose { font-size: 17px; } }
+</style>

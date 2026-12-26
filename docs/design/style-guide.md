@@ -7,6 +7,8 @@ Derived from the LinkedIn banner reference (`../assets/linkedin-banner-reference
 |---|---|---|
 | `--navy-deep` | #071022 | Header, footer |
 | `--navy` | #0B1730 | Hero, dark sections, text on gold buttons |
+| `--card-navy` | #171C2F | Dark cards on light sections (initiatives, expertise, audiences) |
+| `--champagne` | #DBC6A1 | Highlights on dark cards, never text on light |
 | `--gold` | #D5AE67 | Fine rules, primary buttons, accents **on navy only** |
 | `--gold-hover` | #E4C489 | Gold button hover |
 | `--gold-text` | #8A6A2E | Labels/eyebrows on light backgrounds (4.6:1) |
@@ -21,8 +23,8 @@ Gold #D5AE67 on off-white is 1.9:1: never use it for text on light backgrounds.
 ## Typography
 - Headings H1–H3: Playfair Display 500.
 - Body, nav, labels, forms: Inter 400 / 500 / 600.
-- Signature name: Pinyon Script, **hero only, once**.
-- Sizes: hero H1 60 px desktop / 38 px mobile; H2 42 / 30; body 17–18 px; eyebrow 12 px uppercase, letter-spacing .22em.
+- Name in the hero: Playfair Display, white. No script font.
+- Sizes: hero H1 56 px desktop / 36 px mobile; H2 42 / 30; body 17–18 px; eyebrow 12 px uppercase, letter-spacing .22em.
 - Article reading measure: 680 px.
 - Self-host fonts (Fontsource), no Google Fonts CDN in production.
 
@@ -30,13 +32,15 @@ Gold #D5AE67 on off-white is 1.9:1: never use it for text on light backgrounds.
 - Content width 1,200 px; 8 px spacing grid.
 - Section padding 104 px desktop / 48 px mobile.
 - Radius 2 px. Shadow on hover only (`0 18px 40px rgba(11,23,48,.12)`).
-- Case cards: white, 3 px gold top rule; order = org label → headline figure → title → Remit / Action / Outcome.
+- Case cards: white, 3 px gold top rule; order = org label → headline figure → title → summary → link.
+- Grids: flagship cases and initiatives 2 columns, expertise 3; one column on mobile.
 - Focus: `outline: 2px solid var(--gold); outline-offset: 3px` on links and buttons.
-- Mobile breakpoint in the design: 720 px.
+- Mobile breakpoint: 720 px. The menu collapses below 1,180 px.
 
 ## Section rhythm (homepage)
-navy hero → navy metrics → off-white impact → navy expertise → off-white about → skyline speaking (part of About) → off-white blog preview → navy CTA / footer.
+navy hero and metrics → off-white impact → white expertise → navy about → off-white insights → white audiences → navy contact and footer.
 
 ## Imagery
-- Hero background: skyline + subtle dotted globe, dark gradient overlay in CSS (`linear-gradient(90deg, rgba(7,16,34,.94) 0%, rgba(7,16,34,.78) 48%, rgba(7,16,34,.35) 100%)`). The canvas uses a generated placeholder; final photo is **[Confirm]**. Export AVIF/WebP at 1600 and 2400 px.
-- Portrait: separate asset, circular, light rim. Name, title and headline are always HTML text, never baked into images.
+- Plain navy backdrop. No skyline, globe or dots.
+- Portrait: upright 4:5 crop, square corners, no frame. Name and title are always HTML text.
+- No decorative numbering or icons.

@@ -1,10 +1,24 @@
-title: "Building a risk and compliance function from the ground up"
+title: "Building Enterprise Risk & Compliance Governance in a Highly Volatile Environment"
+shortTitle: "Risk function from zero"
 organisation: "SberMarket"
 context: "Digital commerce"
-placement: "featured"
+period: "2021–2022"
+status: "completed"
+placement: "flagship"
 order: 3
 figure: "0 → 1"
-figureLabel: "risk & compliance function built from scratch"
-remit: "Head of Risk Management & Compliance."
-action: "Established the function, drafted the Code of Conduct and embedded controls in digital operations."
-outcome: "A formal Code of Conduct and a framework for risk assessment, policies, controls, reporting and escalation."
+figureLabel: "Risk & compliance function built from the ground up"
+summary: "Built governance capabilities designed to adapt to a rapidly changing risk environment."
+challenge: "Establishing a risk and compliance function within a rapidly developing digital commerce business in 2022, against a backdrop of geopolitical disruption, escalating international sanctions and rapidly evolving regulatory requirements."
+mandate:
+  - "As Head of Risk Management & Compliance, build the function from scratch while addressing emerging risks, regulatory uncertainty and evolving business needs."
+approach:
+  - "Established the risk and compliance operating model during a period of significant external uncertainty."
+  - "Developed risk assessment, reporting and escalation frameworks."
+  - "Embedded risk management and compliance controls into digital business operations."
+  - "Established corporate ethics standards, policies and the Code of Conduct."
+  - "Built governance capabilities designed to adapt to a rapidly changing risk environment."
+impact:
+  - "Established a formal risk and compliance capability during a period of extraordinary geopolitical and regulatory disruption, strengthening organisational accountability, risk visibility, regulatory responsiveness and business resilience."
+evidence: []
+related: ["integrated-second-line", "b2b-integration"]

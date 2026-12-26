@@ -1,8 +1,11 @@
 organisation: "Mercedes-Benz Bank"
-period: "2015 – 2021"
+period: "2015–2021"
+headline: "Executive Governance Leadership"
+current: false
 order: 4
-linkToCases: false
 roles:
-  - title: "Head of Compliance & Information Security"
+  - title: "Head of Compliance & Information Security, Data Protection Officer and Executive Committee member"
     dates: ""
-    text: "Executive Committee member reporting to the CFO. Compliance, information security, data protection and internal controls across banking, leasing and factoring."
+text: "Led multidisciplinary second-line governance across banking, leasing and factoring, covering compliance, AML, sanctions, privacy and information security."
+cases:
+  - "integrated-second-line"

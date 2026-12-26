@@ -9,6 +9,7 @@ Goal from the requirements: the owner adds or edits blog posts from a browser wi
 
 ## As built in this repo (wins over the general notes below)
 - `npm run cms` edits files on disk. It runs without the Cloudflare adapter because local storage needs Node's file system. `npm run dev` has no `/keystatic`.
+- Collections: `articles`, `cases`, `initiatives`, `expertise`, `talks`, `timeline`. Fields are in `src/content.config.ts`. Every article has text and a page at `/insights/{slug}`; `originalUrl` only credits LinkedIn. Links between entries use `reference()` and `fields.relationship`.
 - Production builds include `/keystatic` only when `PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` is set. The GitHub App is created by hand (`docs/cloudflare-setup.md`, part D): Keystatic's own setup flow writes a local `.env`, which a Worker cannot do.
 
 ## Setup (Astro 7 + Keystatic, checked Dec 2026)

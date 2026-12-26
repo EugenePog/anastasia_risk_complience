@@ -1,24 +1,32 @@
 // Contact form rules and delivery. No Astro or Cloudflare imports, so tests can call it directly.
 
 export const topics = {
-  exec: 'Executive opportunity',
-  speaking: 'Speaking invitation',
-  collab: 'Professional collaboration',
-  other: 'Other',
+  exec: 'Executive opportunities',
+  speaking: 'Speaking invitations',
+  collab: 'Professional collaborations',
 } as const;
 
-export const limits = { firstName: 100, lastName: 100, email: 254, company: 200, message: 5000 } as const;
+export type Topic = keyof typeof topics;
 
-export type FieldErrors = Partial<Record<'firstName' | 'lastName' | 'email' | 'company' | 'topic' | 'message', string>>;
+/** Optional, and only used for speaking invitations. */
+export const eventFields = {
+  eventName: 'Event name',
+  eventDate: 'Event date',
+  eventPlace: 'Location or online',
+  eventAudience: 'Audience',
+  eventTopic: 'Preferred topic',
+  eventFormat: 'Format',
+} as const;
+type EventField = keyof typeof eventFields;
+const eventKeys = Object.keys(eventFields) as EventField[];
 
-export interface Enquiry {
-  firstName: string;
-  lastName: string;
-  email: string;
-  company: string;
-  topic: keyof typeof topics;
-  message: string;
-}
+export const limits = {
+  name: 200, email: 254, company: 200, message: 5000,
+  eventName: 200, eventDate: 100, eventPlace: 200, eventAudience: 200, eventTopic: 200, eventFormat: 200,
+} as const;
+
+export type Enquiry = { name: string; email: string; company: string; topic: Topic; message: string } & Record<EventField, string>;
+export type FieldErrors = Partial<Record<keyof Enquiry, string>>;
 
 export interface ContactEnv {
   CONTACT_LIMITER?: { limit: (options: { key: string }) => Promise<{ success: boolean }> };
@@ -41,16 +49,15 @@ export function validate(input: Record<string, unknown>): { enquiry: Enquiry; er
   const line = (key: string) => text(key).replace(/[\u0000-\u001f\u007f]+/g, ' ');
 
   const enquiry = {
-    firstName: line('firstName'),
-    lastName: line('lastName'),
+    name: line('name'),
     email: line('email'),
     company: line('company'),
-    topic: line('topic') as Enquiry['topic'],
+    topic: line('topic') as Topic,
     message: text('message'),
-  };
+    ...Object.fromEntries(eventKeys.map((key) => [key, line('topic') === 'speaking' ? line(key) : ''])),
+  } as Enquiry;
   const errors: FieldErrors = {};
-  if (!enquiry.firstName) errors.firstName = 'Enter your first name.';
-  if (!enquiry.lastName) errors.lastName = 'Enter your last name.';
+  if (!enquiry.name) errors.name = 'Enter your name.';
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(enquiry.email)) errors.email = 'Enter a valid email address.';
   if (!Object.hasOwn(topics, enquiry.topic)) errors.topic = 'Choose what your message is about.';
   if (!enquiry.message) errors.message = 'Enter your message.';
@@ -105,12 +112,13 @@ export async function handleContact(
         from: CONTACT_FROM_EMAIL,
         to: [CONTACT_TO_EMAIL],
         reply_to: enquiry.email,
-        subject: `[Website] ${topics[enquiry.topic]}: ${enquiry.firstName} ${enquiry.lastName}`,
+        subject: `[Website] ${topics[enquiry.topic]}: ${enquiry.name}`,
         text: [
-          `Name: ${enquiry.firstName} ${enquiry.lastName}`,
+          `Name: ${enquiry.name}`,
           `Email: ${enquiry.email}`,
-          `Company: ${enquiry.company || '-'}`,
-          `About: ${topics[enquiry.topic]}`,
+          `Organisation: ${enquiry.company || '-'}`,
+          `Enquiry: ${topics[enquiry.topic]}`,
+          ...eventKeys.filter((key) => enquiry[key]).map((key) => `${eventFields[key]}: ${enquiry[key]}`),
           '',
           enquiry.message,
         ].join('\n'),

@@ -1,6 +1,6 @@
 # Anastasiia Kurdiukova · Executive portfolio website
 
-English-language executive portfolio site for Anastasiia Kurdiukova, Risk & Compliance Leader (AI governance, risk management, compliance transformation).
+English-language executive portfolio site for Anastasiia Kurdiukova, Global Risk & Governance Leader (AI governance, enterprise risk, regulatory strategy, corporate integrity).
 
 **Status:** built and tested locally. Next: [docs/cloudflare-setup.md](docs/cloudflare-setup.md) to put it online, then [docs/launch-checklist.md](docs/launch-checklist.md).
 
@@ -25,8 +25,9 @@ Branch → pull request (built and tested) → merge into `main` → tested agai
 | Path | What |
 |---|---|
 | [docs/requirements/personal-website-structure.md](docs/requirements/personal-website-structure.md) | Business requirements and all site copy (Markdown copy of the original `.odt`) |
+| [docs/requirements/website-upgrade-developer-requirements.md](docs/requirements/website-upgrade-developer-requirements.md) | December 2026 upgrade (text copy of the `.docx`). Wins over the first document |
 | [docs/design/design-brief.md](docs/design/design-brief.md) | Design brief v1: audiences, page set, visual system, assumptions, items to confirm |
-| [docs/design/sitemap.md](docs/design/sitemap.md) | Routes, navigation, homepage section order |
+| [docs/design/sitemap.md](docs/design/sitemap.md) | Routes, navigation, old links |
 | [docs/design/style-guide.md](docs/design/style-guide.md) | Design tokens: colour, type, layout, imagery |
 | [docs/design/canvas/](docs/design/canvas/) | Design canvas board source (reference markup) |
 | [docs/tech-stack.md](docs/tech-stack.md) | Recommended stack (Astro + Keystatic + Cloudflare) and why |
@@ -46,4 +47,4 @@ Branch → pull request (built and tested) → merge into `main` → tested agai
 | `site-qa` | Playwright, axe, Lighthouse and launch acceptance checks |
 
 ## Before launch
-See "Confirm before publishing" in the design brief: portrait and background assets, contact inbox, disclosable figures and employer details, CIA credential wording, first blog links, LinkedIn URL, domain and DNS owner.
+See [docs/launch-checklist.md](docs/launch-checklist.md).

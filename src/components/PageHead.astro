@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  lead?: string;
+  eyebrow?: string;
+  long?: boolean;
+}
+const { title, lead, eyebrow, long = false } = Astro.props;
+---
+
+<div class="navy dark">
+  <div class="wrap head">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class:list={{ long }}>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</div>
+
+<style>
+  .head { padding-block: 72px 64px; display: flex; flex-direction: column; gap: 16px; }
+  .head > :global(*) { max-width: 800px; }
+  h1 { font-size: 52px; line-height: 1.1; }
+  h1.long { font-size: 42px; line-height: 1.15; }
+  @media (max-width: 720px) {
+    .head { padding-block: 48px 40px; }
+    h1 { font-size: 38px; }
+    h1.long { font-size: 30px; }
+  }
+</style>

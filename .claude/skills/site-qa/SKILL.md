@@ -5,6 +5,8 @@ description: Use before calling any change to this portfolio site done, before a
 
 # Site QA (this repo)
 
+**Since the December 2026 upgrade** the routes and expected content are those in `docs/design/sitemap.md` and `tests/site.spec.ts`; they win over the lists below. Without Playwright's own browser, set `CHROMIUM_PATH` to an installed Chrome.
+
 ## Tooling
 - `@playwright/test` with projects for mobile 390×844, tablet 768×1024, desktop 1440×900 (Chromium + WebKit).
 - `@axe-core/playwright` for accessibility.

@@ -1,0 +1,21 @@
+title: "AI Governance & Responsible Innovation"
+shortTitle: "Responsible AI governance"
+organisation: "Booking.com"
+context: ""
+period: "2022–Feb 2026"
+status: "completed"
+placement: "flagship"
+order: 1
+figure: "Responsible AI at Scale"
+figureLabel: "AI risk governance and customer safeguards"
+summary: "Embedding risk assessment, second-line oversight, accountability and customer safeguards into AI-enabled customer service."
+challenge: ""
+mandate:
+  - "Provided second-line challenge on AI-enabled use cases, assessing customer safeguards with Product, Operations, Data and Privacy."
+approach:
+  - "Embedding risk assessment, second-line oversight, accountability and customer safeguards into AI-enabled customer service."
+  - "Supporting responsible AI adoption through cross-functional governance and regulatory readiness."
+impact:
+  - "The teams agreed control and monitoring expectations for the use cases reviewed."
+evidence: []
+related: ["payment-fraud-prevention", "b2b-integration"]

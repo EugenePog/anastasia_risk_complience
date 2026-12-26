@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import ExpertiseCard from '../components/ExpertiseCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getExpertise } from '../lib/content';
+const expertise = await getExpertise();
+---
+
+<BaseLayout
+  title="Expertise | Anastasiia Kurdiukova"
+  description="Six areas of expertise: AI governance, enterprise risk, business transformation, regulatory strategy, corporate integrity and technology governance."
+>
+  <PageHead title="Expertise" lead="Six strategic areas of expertise" />
+  <div class="wrap section">
+    <div class="three">{expertise.map((item) => <ExpertiseCard {item} />)}</div>
+  </div>
+  <CtaBand title="Leadership & Impact" text="Building capabilities. Leading transformation. Delivering measurable impact." href="/leadership" label="Explore my leadership impact">
+    <a href="/contact" class="btn btn-line">Get in touch</a>
+  </CtaBand>
+</BaseLayout>

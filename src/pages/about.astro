@@ -1,0 +1,134 @@
+---
+import { getEntries } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Portrait from '../components/Portrait.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getTimeline } from '../lib/content';
+import { cv } from '../lib/downloads';
+
+const timeline = await Promise.all(
+  (await getTimeline()).map(async ({ data }) => ({ ...data, cases: await getEntries(data.cases) })),
+);
+const philosophy = [
+  ['Risk as a Business Enabler', 'Effective governance should accelerate informed decisions, responsible growth and innovation rather than create unnecessary barriers.'],
+  ['Leadership Through Influence', 'Sustainable change is achieved by bringing people together around shared objectives, building trust and creating clear accountability.'],
+  ['Responsible Innovation', 'Emerging technologies should be embraced with curiosity, strategic foresight and proportionate governance.'],
+  ['Integrity as a Strategic Asset', 'Corporate integrity, transparency and accountability are foundations of long-term organisational success.'],
+];
+const education = [
+  ['LL.B. — Common Law', 'University of London'],
+  ['Master’s Degree in Civil Law', 'Russian Academy of Justice', 'Magna cum laude'],
+  ['Bachelor’s Degree in Law', 'Magna cum laude'],
+  // "Certified Internal Auditor" is Eugene's decision (26 Dec 2026); the document says the exam parts are to be confirmed.
+  ['Professional Development', 'Certified Internal Auditor', 'Agile & Scrum Project Management', 'ESG professional education'],
+];
+---
+
+<BaseLayout
+  title="About | Anastasiia Kurdiukova"
+  description="From international legal practice to executive leadership in financial services and technology: leadership philosophy, career journey and credentials."
+>
+  <PageHead title="About Anastasiia" lead="A legal foundation. An executive mindset. An entrepreneurial perspective.">
+    <div class="buttons actions jump">
+      <a class="btn btn-line" href="#experience">See my career journey <span aria-hidden="true">↓</span></a>
+      {cv && <a class="btn btn-line" href={cv} download>Download executive CV (PDF)</a>}
+    </div>
+  </PageHead>
+
+  <div class="wrap section story">
+    <div class="stack text" style="--gap: 20px">
+      <p class="lead">My career has taken me from international legal practice to executive leadership in regulated financial services, global technology governance and entrepreneurship.</p>
+      <p>Working across industries, markets and business cultures has shaped my belief that effective governance enables responsible innovation, informed decisions and sustainable growth.</p>
+      <p>I have experienced governance from both sides of the business equation — as a corporate risk leader responsible for protecting organisations and as a founder navigating the realities of building and scaling a business.</p>
+      <p>These experiences have shaped my conviction that the most effective risk leaders do more than protect businesses from uncertainty. They help organisations understand it, navigate it and turn it into opportunity.</p>
+    </div>
+    <Portrait />
+  </div>
+
+  <section class="white" aria-labelledby="philosophy-h">
+    <div class="wrap section stack" style="--gap: 40px">
+      <h2 id="philosophy-h" class="h2">My Leadership Philosophy</h2>
+      <div class="two philosophy">
+        {philosophy.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="experience-h">
+    <div class="wrap section stack" style="--gap: 40px">
+      <h2 id="experience-h" class="h2">Career Journey</h2>
+      <ol>
+        {timeline.map((job) => (
+          <li>
+            <p class="period">{job.period}{job.current && <span class="now">Current</span>}</p>
+            <div class="stack" style="--gap: 6px">
+              <h3>{job.headline}</h3>
+              <p class="org">{job.organisation}</p>
+              {job.roles.map((role) => <p>{role.title}{role.dates && ` (${role.dates})`}</p>)}
+              <p class="job-text">{job.text}</p>
+              {job.cases.length > 0 && (
+                <p class="cases">
+                  {job.cases.map((item) => <a href={`/leadership/${item.id}`}>Case: {item.data.shortTitle} <span aria-hidden="true">→</span></a>)}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="white" aria-labelledby="education-h">
+    <div class="wrap section last">
+      <div class="stack" style="--gap: 24px">
+        <h2 id="education-h" class="h2">Education &amp; Professional Development</h2>
+        <ul>{education.map(([title, ...details]) => <li><strong>{title}</strong>{details.map((detail) => <span>{detail}</span>)}</li>)}</ul>
+      </div>
+      <div class="dark-card">
+        <p class="eyebrow">Beyond corporate leadership</p>
+        <h2>Entrepreneurial Mindset</h2>
+        <p class="founder">Founder of Playroom Nearby</p>
+        <p class="soft">Beyond my corporate career, I am the founder of Playroom Nearby, a digital platform connecting families with playroom operators, initially focused on the Serbian market.</p>
+        <p class="soft">Building a business has given me first-hand insight into entrepreneurship, product development, market expansion and the practical challenges of balancing risk, innovation and growth.</p>
+        <p class="founder">It reinforces my belief that governance must evolve alongside a business, rather than become a barrier to its development.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Contact" text="Contact me about executive opportunities, speaking invitations or professional collaborations." href="/contact" label="Get in touch" />
+</BaseLayout>
+
+<style>
+  .jump { margin-top: 12px; }
+  .story { display: flex; justify-content: space-between; gap: 48px 72px; }
+  .text { max-width: 720px; font-size: 18px; line-height: 1.7; }
+  .philosophy { gap: 40px 64px; }
+  .philosophy > div { padding-top: 20px; border-top: 1px solid var(--gold); display: flex; flex-direction: column; gap: 10px; }
+  h3 { font-size: 23px; color: var(--navy); }
+  ol { margin: 0; padding: 0; list-style: none; }
+  ol li { position: relative; display: grid; grid-template-columns: 170px minmax(0, 720px); gap: 8px 56px; padding-bottom: 44px; }
+  ol li:last-child { padding-bottom: 0; }
+  ol li::before { content: ''; position: absolute; left: 194px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px var(--off-white); z-index: 1; }
+  ol li:not(:last-child)::after { content: ''; position: absolute; left: 199px; top: 14px; bottom: -14px; width: 1px; background: var(--line); }
+  .period { align-self: start; padding-top: 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .now { padding: 2px 10px; border: 1px solid var(--gold-text); font-size: 12px; color: var(--gold-text); }
+  .org, strong { font-weight: 600; color: var(--navy); }
+  .job-text { margin-top: 4px; font-size: 16px; }
+  .cases { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px; font-weight: 600; color: var(--gold-text); }
+  .cases a { padding-block: 4px; }
+  .cases a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .last { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; align-items: start; }
+  .last .h2 { font-size: 34px; }
+  .last ul li { display: flex; flex-direction: column; padding: 16px 0; border-top: 1px solid var(--card-line); }
+  .last ul span { font-size: 15px; }
+  .dark-card .founder { color: var(--champagne); font-weight: 600; }
+  @media (max-width: 860px) {
+    .story { flex-direction: column; }
+    .last { grid-template-columns: minmax(0, 1fr); }
+    ol li { grid-template-columns: minmax(0, 1fr); padding-left: 32px; }
+    ol li::before { left: 0; }
+    ol li:not(:last-child)::after { left: 5px; }
+  }
+  @media (max-width: 720px) { .text { font-size: 17px; } .last .h2 { font-size: 28px; } h3 { font-size: 20px; } }
+</style>

@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+interface Props {
+  item: CollectionEntry<'expertise'>;
+  /** Short version for the homepage */
+  short?: boolean;
+}
+const { item: { data }, short = false } = Astro.props;
+const source = await getEntry(data.case);
+const Heading = short ? 'h3' : 'h2';
+---
+
+<article class="dark-card">
+  <p class="eyebrow">{data.label}</p>
+  <Heading>{data.title}</Heading>
+  {!short && (
+    <Fragment>
+      <p class="soft">{data.summary}</p>
+      <h3 class="sub">Core capabilities</h3>
+      <ul>{data.capabilities.map((text) => <li>{text}</li>)}</ul>
+    </Fragment>
+  )}
+  <p class="value"><strong>Business value:</strong> {data.value}</p>
+  {!short && <p class="case">Supporting case: <a href={`/leadership/${source.id}`}>{source.data.shortTitle}, {source.data.organisation}</a></p>}
+</article>
+
+<style>
+  .dark-card { height: 100%; }
+  .dark-card .sub { padding-top: 16px; border-top: 1px solid rgba(219, 198, 161, 0.25); font: 600 15px/1.5 var(--sans); }
+  li { position: relative; padding: 5px 0 5px 20px; font-size: 15px; line-height: 1.5; color: var(--light-soft); }
+  li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 5px; height: 9px; border: solid var(--champagne); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .value { margin-top: auto; padding-top: 6px; color: var(--champagne); }
+  .value strong { font-weight: 600; }
+  .dark-card .case { font-size: 14px; }
+  .case a { text-decoration: underline; text-underline-offset: 3px; }
+</style>

@@ -9,7 +9,7 @@ Requirements (from `docs/requirements/`): first name, last name, email, enquiry 
 
 ## As built in this repo (wins over the general notes below)
 - Rules and delivery are in `src/lib/contact.ts` (shared by page and endpoint, tested directly); `src/pages/api/contact.ts` only parses the request.
-- Enquiry types are the four in the requirements: Executive opportunity, Speaking invitation, Professional collaboration, Other.
+- Enquiry types (radio buttons): Executive opportunities, Speaking invitations, Professional collaborations. One `name` field. Optional event fields for speaking. `?type=` preselects, `?topic=` still works.
 - Turnstile needs JavaScript, so there is no working no-JS submit: a `<noscript>` note points to LinkedIn.
 
 ## Page: `src/pages/contact.astro`

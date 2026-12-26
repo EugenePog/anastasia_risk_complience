@@ -5,6 +5,8 @@ description: Use when building or changing pages, components, layouts, styles, i
 
 # Astro site (this repo)
 
+**Structure since the December 2026 upgrade:** `docs/design/sitemap.md` and `docs/launch-checklist.md` win over anything older below (one-page homepage, `/blog`, `#speaking` in About, Pinyon Script, skyline, case numbers).
+
 Build the portfolio exactly as designed in `docs/`. Read before coding: `docs/design/sitemap.md`, `docs/design/style-guide.md`, `docs/design/design-brief.md`, and the copy in `docs/requirements/personal-website-structure.md`. Design boards for exact spacing and markup: `docs/design/canvas/*.dc.html` (reference only, not runnable).
 
 ## Versions (checked Dec 2026; re-check with `npm view <pkg> version` before upgrading)

@@ -2,7 +2,7 @@
 
 Design canvas (private): https://claude.ai/artifact/Hy2e55b7YJiLQMh7Et58bA
 Source: "Personal Website Structure" requirements doc + LinkedIn banner style reference.
-Status: design only. Development starts when the git repository is provided.
+Status: first version, kept for its reasoning. Structure, hero, cases and speaking were replaced by the December 2026 upgrade: see `sitemap.md` and `style-guide.md`.
 
 ## 1. Audiences and what each needs in 5 seconds
 | Audience | Looks for | Where it is answered |

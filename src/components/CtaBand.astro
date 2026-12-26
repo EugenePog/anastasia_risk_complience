@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  text: string;
+  href: string;
+  label: string;
+  id?: string;
+}
+const { title, text, href, label, id = 'next-h' } = Astro.props;
+---
+
+<section class="navy dark cta" aria-labelledby={id}>
+  <div class="wrap">
+    <div class="stack" style="--gap: 14px">
+      <h2 {id} class="h2">{title}</h2>
+      <p class="soft">{text}</p>
+    </div>
+    <div class="buttons actions">
+      <a {href} class="btn btn-gold">{label}</a>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { border-top: 1px solid rgba(213, 174, 103, 0.35); padding-block: 80px; }
+  .wrap { display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .stack { max-width: 600px; }
+  @media (max-width: 720px) { .cta { padding-block: 48px; } .buttons { width: 100%; } }
+</style>

@@ -1,0 +1,42 @@
+---
+// "Who I Work With". The ids keep old links such as /#speaking working.
+const audiences = [
+  {
+    title: 'Executive recruiters & hiring leaders',
+    text: 'Executive experience across enterprise risk, AI governance, compliance, financial crime and non-financial risk.',
+    detail: 'Relevant leadership opportunities: Chief Risk & Compliance Officer; Chief Compliance Officer; Head of Enterprise Risk; Head of AI Governance; Head of Non-Financial Risk; Director of Governance, Risk & Compliance.',
+    href: '/contact?type=exec',
+    label: 'Discuss executive opportunities',
+  },
+  {
+    title: 'Founders & business leaders',
+    text: 'Corporate governance experience and founder perspective on building scalable risk functions, responsible innovation and growth.',
+    href: '/contact?type=collab',
+    label: 'Discuss professional collaboration',
+  },
+  {
+    id: 'speaking',
+    title: 'Conference & event organisers',
+    text: 'Practical perspectives on AI governance, enterprise risk, resilience and corporate integrity.',
+    href: '/speaking',
+    label: 'Explore speaking topics',
+  },
+];
+---
+
+<div class="three">
+  {audiences.map(({ id, title, text, detail, href, label }) => (
+    <article {id} class="dark-card">
+      <h3>{title}</h3>
+      <p class="soft">{text}</p>
+      {detail && <p class="soft">{detail}</p>}
+      <a {href} class="btn">{label} <span aria-hidden="true">→</span></a>
+    </article>
+  ))}
+</div>
+
+<style>
+  .btn { margin-top: auto; padding-inline: 16px; border-color: var(--champagne); }
+  .btn:hover { background: var(--champagne); color: var(--card-navy); }
+  @media (max-width: 1080px) { .three { grid-template-columns: minmax(0, 1fr); } }
+</style>

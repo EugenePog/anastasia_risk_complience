@@ -1,8 +1,11 @@
 organisation: "J.P. Morgan"
 period: "2021"
+headline: "Global Financial Crime Governance"
+current: false
 order: 3
-linkToCases: false
 roles:
-  - title: "Vice President, Head of Global Financial Crimes Compliance"
+  - title: "Vice President, Head of Global Financial Crimes Compliance, MLRO and Sanctions Officer"
     dates: ""
-    text: "MLRO and Local Sanctions Officer, overseeing AML and sanctions governance, assessment and monitoring."
+text: "Led financial crime governance, AML, sanctions and regulatory compliance within a global financial institution."
+cases:
+  - "financial-crime-governance"

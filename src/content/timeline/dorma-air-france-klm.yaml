@@ -1,8 +1,12 @@
-organisation: "Dorma and Air France–KLM"
-period: "2009 – 2015"
+organisation: "DORMA / Air France–KLM"
+period: "2009–2015"
+headline: "International Legal & Regulatory Governance"
+current: false
 order: 5
-linkToCases: false
 roles:
   - title: "Regional Legal Counsel"
     dates: ""
-    text: "Advised businesses across jurisdictions on commercial, contractual and regulatory matters."
+text: "Established a strong foundation in international legal advisory, commercial governance, regulatory strategy, complex negotiations and cross-border risk management."
+cases:
+  - "digital-deal-approval"
+  - "regional-legal-governance"

@@ -4,7 +4,7 @@ import { handleContact, validate, type ContactEnv } from '../src/lib/contact';
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'no browser involved'));
 
 const input = {
-  firstName: 'Ada', lastName: 'Lovelace', email: 'ada@example.com', company: '', topic: 'speaking',
+  name: 'Ada Lovelace', email: 'ada@example.com', company: '', topic: 'speaking',
   message: 'Hello', website: '', 'cf-turnstile-response': 'token',
 };
 const env: ContactEnv = {
@@ -25,7 +25,7 @@ test('a valid message is sent with Reply-To set to the visitor', async () => {
   expect(await handleContact(input, '1.2.3.4', env, fetcher)).toEqual({ status: 200, body: { ok: true } });
   expect(calls).toHaveLength(2);
   expect(calls[1].body).toMatchObject({
-    to: ['owner@example.com'], reply_to: 'ada@example.com', subject: '[Website] Speaking invitation: Ada Lovelace',
+    to: ['owner@example.com'], reply_to: 'ada@example.com', subject: '[Website] Speaking invitations: Ada Lovelace',
   });
 });
 
@@ -55,10 +55,22 @@ test('rate limit and missing configuration fail closed', async () => {
   expect(calls).toHaveLength(0);
 });
 
+test('event details are sent for speaking invitations only', async () => {
+  const { calls, fetcher } = services();
+  const event = { ...input, eventName: 'Risk Forum', eventDate: 'May 2027' };
+  await handleContact(event, 'ip', env, fetcher);
+  await handleContact({ ...event, topic: 'exec' }, 'ip', env, fetcher);
+  const [speaking, exec] = calls.filter((call) => call.url.includes('resend')).map((call) => call.body.text);
+  expect(speaking).toContain('Event name: Risk Forum\nEvent date: May 2027');
+  expect(speaking).not.toContain('Format:');
+  expect(exec).not.toContain('Risk Forum');
+  expect(validate({ ...event, eventName: 'x'.repeat(201) }).errors).toHaveProperty('eventName');
+});
+
 test('validation', () => {
-  expect(Object.keys(validate({}).errors).sort()).toEqual(['email', 'firstName', 'lastName', 'message', 'topic']);
+  expect(Object.keys(validate({}).errors).sort()).toEqual(['email', 'message', 'name', 'topic']);
   expect(validate({ ...input, email: 'nope' }).errors).toHaveProperty('email');
   expect(validate({ ...input, topic: 'constructor' }).errors).toHaveProperty('topic');
   expect(validate({ ...input, message: 'x'.repeat(5001) }).errors).toHaveProperty('message');
-  expect(validate({ ...input, firstName: 'Ada\r\nBcc: x@y.z' }).enquiry.firstName).toBe('Ada Bcc: x@y.z');
+  expect(validate({ ...input, name: 'Ada\r\nBcc: x@y.z' }).enquiry.name).toBe('Ada Bcc: x@y.z');
 });
