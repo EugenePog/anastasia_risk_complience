@@ -35,12 +35,17 @@ const cases = defineCollection({
     order: z.number(),
     figure: z.string().default(''),
     figureLabel: z.string().default(''),
-    summary: z.string().max(155),
+    cardTitle: z.string(), // shorter heading on cards
+    summary: z.string().max(240), // card text
+    description: z.string().max(155), // search results
     challenge: z.string().default(''),
     mandate: z.array(z.string()).min(1),
     approach: z.array(z.string()).default([]),
+    // Achievements with their own #address, for precise links from the initiative cards.
+    sections: z.array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), title: z.string(), points: z.array(z.string()).min(1) })).default([]),
     impact: z.array(z.string()).min(1),
     evidence: z.array(z.object({ figure: z.string(), label: z.string() })).default([]),
+    skills: z.array(z.string()).default([]),
     related: z.array(reference('cases')).default([]),
   }),
 });
@@ -52,13 +57,16 @@ const initiatives = defineCollection({
     order: z.number(),
     achievements: z
       .array(
-        z
-          .object({ organisation: z.string(), headline: z.string().default(''), case: reference('cases').nullish() })
-          .refine((item) => item.headline || item.case, 'Add a headline, or choose the case it comes from.'),
+        z.object({
+          organisation: z.string(),
+          headline: z.string(),
+          label: z.string().default(''),
+          case: reference('cases').nullish(),
+          section: z.string().default(''),
+        }),
       )
       .min(1),
     text: z.string(),
-    tags: z.array(z.string()).default([]),
   }),
 });
 

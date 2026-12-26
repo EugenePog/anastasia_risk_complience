@@ -2,6 +2,8 @@
 
 Checked on 26 December 2026: every text on the built pages against `website-upgrade-developer-requirements.docx`, its 21 screenshots included. Everything not listed here is word for word from the document (some labels differ in capitals only).
 
+> The V2 review of the same day replaced the Leadership & Impact page and all case and initiative card texts. For those, see `leadership-impact-v2-review.md`.
+
 ## 1. The document has two versions
 The later review comment is used.
 

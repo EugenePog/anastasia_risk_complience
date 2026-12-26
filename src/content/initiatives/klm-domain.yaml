@@ -1,10 +1,9 @@
 title: "Strategic Digital Asset Recovery"
-order: 10
+order: 7
 achievements:
   - organisation: "Air France–KLM"
-    headline: "~€100K estimated cost avoidance"
+    headline: "Return of KLM.ru domain"
+    label: ""
     case: "regional-legal-governance"
-text: "Securing the return of KLM.ru without an acquisition payment through legal analysis and negotiation."
-tags:
-  - "Strategic negotiation"
-  - "Digital asset protection"
+    section: "domain-recovery"
+text: "Negotiated the return of KLM.ru without an acquisition payment, restoring control of a corporate brand asset."

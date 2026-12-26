@@ -1,10 +1,7 @@
-title: "Digital Regulation"
-order: 6
+title: "Digital Regulation & Regulatory Strategy"
+order: 3
 achievements:
   - organisation: "Booking.com"
-    headline: "EU Regulatory Readiness"
-text: "Translating evolving digital regulatory requirements into practical governance and controls."
-tags:
-  - "Digital regulation"
-  - "Regulatory strategy"
-  - "Governance"
+    headline: "EU regulatory readiness"
+    label: ""
+text: "Translated evolving EU digital regulatory requirements into practical risk governance and controls."

@@ -1,14 +1,16 @@
 title: "Leading Risk Governance Through Global Business Integration"
 shortTitle: "Global B2B risk governance"
+cardTitle: "Leading Risk Governance Through Global Business Integration"
 organisation: "Booking.com"
-context: "Global B2B business division"
-period: "Mar 2026–present"
+context: "Global B2B transformation"
+period: "2026–present"
 status: "ongoing"
 placement: "current"
 order: 5
 figure: ""
 figureLabel: ""
-summary: "Lead risk governance activities supporting global B2B integration."
+summary: "Leading risk governance for a complex cross-brand integration, aligning workstream risk assessments, material exposures, mitigation priorities and accountable ownership to support informed leadership decisions."
+description: "Lead risk governance activities supporting global B2B integration."
 challenge: "Governing a complex cross-brand business integration while maintaining effective risk oversight, SOX and DMA compliance, operational continuity and clear accountability."
 mandate:
   - "Lead risk governance activities supporting global B2B integration, embedding risk considerations into transformation planning and leadership decision-making."
@@ -19,7 +21,9 @@ approach:
   - "Align risk ownership, mitigation priorities and escalation mechanisms."
   - "Embed internal control considerations into the integration design."
   - "Establish consolidated risk visibility for leadership."
+sections: []
 impact:
   - "Enable risk-informed leadership decisions, strengthen accountability across integration workstreams and support a more controlled and resilient business transformation."
 evidence: []
+skills: ["Cross-border business integration", "Enterprise risk", "Internal controls and SOX"]
 related: ["responsible-ai-customer-service", "risk-function-from-scratch"]

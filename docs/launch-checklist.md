@@ -13,7 +13,11 @@ Open items in the code carry `TODO(confirm)`. Find them with `grep -rn "TODO(con
 | Board-level reporting | "Executive and board-level risk reporting", as in the document, which asks to verify the scope | `src/content/expertise/enterprise-risk.yaml` |
 | Central Bank inspection | Listed under Mercedes-Benz Bank only | `src/content/cases` |
 | Employer names, figures and case details | Shown as in the document | `src/content/cases`, `src/content/initiatives` |
-| AI and fraud cases: scope, personal contribution, "Completed" status | Written from the two requirements documents | `src/content/cases` |
+| AI case: business context, what was reviewed, stakeholders, effect on launch decisions, number of use cases | Only what the documents say | `src/content/cases/responsible-ai-customer-service.yaml` |
+| Fraud case: how the ~€20M was measured, over what period, which controls changed, own part in the team's result | "Projected exposure", "part of a wider team" | `src/content/cases/payment-fraud-prevention.yaml` |
+| Enterprise risk assessment, EU regulation and third-party risk: approved details | Complete cards without a link | A section in a case, then `case` and `section` in `src/content/initiatives` |
+| "30+ mitigated risks" | Left out until supported | `src/content/initiatives/enterprise-risk-assessment.yaml` |
+| Years at DORMA and at Air France–KLM | No dates on these two cards. The timeline shows 2009–2015 for both | `period` in `src/content/cases` |
 | SberMarket: when the function was built | Role period 2021 – 2022, context 2022 | `src/content/cases/risk-function-from-scratch.yaml` |
 | Where the document has two versions or no wording | See [text-comparison.md](requirements/text-comparison.md) | |
 | Takeaways and audiences of the six talks | Drafted for approval | `src/content/talks` |
@@ -24,7 +28,7 @@ Open items in the code carry `TODO(confirm)`. Find them with `grep -rn "TODO(con
 ## Files and content to supply
 | Item | Until then | What to do |
 |---|---|---|
-| Portrait | No photo is shown | Add an upright photo, 1000 x 1250 px or larger, as `src/assets/portrait.jpg` |
+| Larger portrait file | The photo of 26 December, cropped to 612 x 765 px | Replace `src/assets/portrait.jpg` with a 4:5 crop of the original, 1000 x 1250 px or larger |
 | Executive CV without private contact details | No download link | Add `src/assets/downloads/executive-cv.pdf` |
 | Speaker kit | No download link | Add `src/assets/downloads/speaker-kit.pdf` or `.zip` |
 | Articles (6 to 10 planned, fewer is fine) | Insights points to LinkedIn and Instagram | [editing-guide.md](editing-guide.md) |

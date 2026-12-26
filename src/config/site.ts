@@ -7,7 +7,8 @@ export const site = {
   role: 'Global Risk & Governance Leader',
   // From the requirements doc. TODO(confirm): check it opens the right profile.
   linkedin: 'https://www.linkedin.com/in/anastasiia-kurdiukova-risk-compliance-leader/',
-  instagram: 'https://www.instagram.com/pro_compliance/',
+  instagram: 'https://www.instagram.com/pro_compliance_blog/',
+  instagramName: '@pro_compliance_blog',
 };
 
 /** Every label opens the H1 of its page (docs/design/sitemap.md, naming rule). */

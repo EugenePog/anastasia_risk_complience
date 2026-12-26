@@ -8,16 +8,16 @@ const { item: { id, data }, small = false } = Astro.props;
 ---
 
 <article class:list={['card case', { small }]}>
-  <p class="eyebrow">{data.organisation}{data.context && ` · ${data.context}`}</p>
+  <p class="eyebrow">{data.organisation}{data.period && ` · ${data.period}`}</p>
   {data.figure && <p class="figure">{data.figure}</p>}
   {data.figureLabel && <p class="label">{data.figureLabel}</p>}
-  <h3><a href={`/leadership/${id}`} class="cover-link">{data.title}</a></h3>
+  <h3><a href={`/leadership/${id}`} class="cover-link">{data.cardTitle}</a></h3>
   <p class="summary">{data.summary}</p>
   <p class="more" aria-hidden="true">Read the case →</p>
 </article>
 
 <style>
-  .case { position: relative; height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 36px 32px; border-top: 3px solid var(--gold); }
+  .case { position: relative; height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 30px 32px; border-top: 3px solid var(--gold); }
   .eyebrow { letter-spacing: 0.14em; }
   .figure { font: 400 40px/1.1 var(--serif); color: var(--navy); }
   .label { margin-top: -6px; font-size: 14px; color: var(--muted); }

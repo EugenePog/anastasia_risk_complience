@@ -1,14 +1,16 @@
 title: "Leading Integrated Governance and Operational Resilience Across Financial Services"
 shortTitle: "Integrated second line"
+cardTitle: "Leading Integrated Second-Line Governance"
 organisation: "Mercedes-Benz Bank"
-context: "ExCom member"
+context: "Executive Committee member"
 period: "2015–2021"
 status: "completed"
 placement: "flagship"
 order: 4
 figure: "3 legal entities"
-figureLabel: "Integrated second-line governance across banking, leasing and factoring"
-summary: "Leadership across compliance, AML, sanctions, privacy and information security across three financial services businesses."
+figureLabel: ""
+summary: "As an Executive Committee member, led compliance, AML, sanctions, privacy and information security governance across banking, leasing and factoring."
+description: "Leadership across compliance, AML, sanctions, privacy and information security across three financial services businesses."
 challenge: "Establishing a robust, internationally aligned governance environment across three regulated financial services businesses while managing evolving regulatory requirements, non-financial risks and unprecedented operational disruption during the COVID-19 pandemic."
 mandate:
   - "As Head of Compliance & Information Security and Executive Committee member, reporting to the CFO, led multidisciplinary governance responsibilities across banking, leasing and factoring."
@@ -21,9 +23,20 @@ approach:
   - "Led data protection governance, addressing local legislation and GDPR requirements."
   - "Managed information security risks and related governance activities."
   - "Supported successful regulatory supervisory inspections conducted by the Central Bank of Russia."
-  - "Led business continuity management during COVID-19, enabling all employees and business processes across three legal entities to transition to remote operations for the first time."
-  - "Automated compliance risk management processes."
-  - "Extended ethics, anti-corruption and data protection governance to independent sales partners."
+sections:
+  - id: "business-continuity"
+    title: "Business continuity"
+    points:
+      - "Led business continuity management during COVID-19, enabling all employees and business processes across three legal entities to transition to remote operations for the first time."
+  - id: "compliance-automation"
+    title: "Compliance automation"
+    points:
+      - "Automated compliance risk management processes, reducing compliance workload by up to 30%."
+  - id: "corporate-culture"
+    title: "Ethics and corporate culture"
+    points:
+      - "Built a compliance culture, achieving 99% employee awareness of compliance and integrity in a Gallup survey."
+      - "Extended ethics, anti-corruption and data protection governance to independent sales partners."
 impact:
   - "Established a multidisciplinary governance capability across three financial services businesses, strengthening regulatory preparedness, operational resilience, risk oversight and corporate integrity."
   - "Successfully navigated Central Bank supervisory requirements and enabled an unprecedented transition to remote operations during the COVID-19 pandemic, supporting business continuity across all three legal entities."
@@ -38,4 +51,5 @@ evidence:
     label: "Training participants"
   - figure: "10+"
     label: "Compliance dialogues with independent sales provider owners"
+skills: ["Second line of defence", "Non-financial risk", "AML & sanctions", "Data privacy", "Information security", "Operational resilience"]
 related: ["financial-crime-governance", "risk-function-from-scratch"]

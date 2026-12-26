@@ -1,10 +1,7 @@
 title: "Enterprise Risk Assessment"
-order: 4
+order: 1
 achievements:
   - organisation: "Booking.com"
-    headline: "60+ stakeholders / 15 functions"
-text: "Translating material risks into clear ownership, prioritised mitigation and executive insights."
-tags:
-  - "Enterprise risk"
-  - "Risk prioritisation"
-  - "Executive reporting"
+    headline: "Global CS Enterprise Risk Assessment"
+    label: "60+ stakeholders / 15 functions"
+text: "Coordinated global risk assessment, aligning mitigation priorities and accountability across business functions."

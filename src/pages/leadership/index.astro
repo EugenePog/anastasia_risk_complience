@@ -1,4 +1,5 @@
 ---
+import { getEntries } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import CaseCard from '../../components/CaseCard.astro';
@@ -11,89 +12,126 @@ const flagship = cases.filter((item) => item.data.placement === 'flagship');
 const current = cases.filter((item) => item.data.placement === 'current');
 const others = cases.filter((item) => item.data.placement === 'index');
 const initiatives = await getInitiatives();
+const talks = await getEntries([
+  { collection: 'talks', id: 'who-owns-ai-risk' },
+  { collection: 'talks', id: 'risk-function-from-zero' },
+]);
 ---
 
 <BaseLayout
   title="Leadership & Impact | Anastasiia Kurdiukova"
   description="Case studies in enterprise risk, AI governance, regulatory strategy and corporate integrity at Booking.com, Mercedes-Benz Bank and other global companies."
 >
-  <PageHead title="Leadership & Impact" lead="Building capabilities. Leading transformation. Delivering measurable impact.">
-    <p class="soft">A selection of leadership achievements across enterprise risk, AI governance, regulatory strategy and corporate integrity. These case studies demonstrate how I translate complex business challenges into effective governance, stronger organisational resilience and tangible business value.</p>
+  <PageHead compact title="Leadership & Impact" lead="Building governance capabilities, leading transformation and delivering measurable business outcomes.">
+    <p class="soft">Selected leadership achievements across global technology, financial services and international business. Explore how I have built risk functions, guided responsible AI adoption, strengthened operational resilience and protected business value.</p>
+    <p class="jump">
+      <a href="#flagship">Explore flagship cases <span aria-hidden="true">↓</span></a>
+      <a href="#initiatives">Browse all initiatives <span aria-hidden="true">↓</span></a>
+    </p>
   </PageHead>
 
-  <section aria-labelledby="flagship-h">
-    <div class="wrap section stack" style="--gap: 40px">
+  <div class="wrap feature">
+    {current.map(({ id, data }) => (
+      <article class="dark-card current">
+        <p class="eyebrow">{[data.organisation, data.context, data.period].filter(Boolean).join(' | ')}</p>
+        <h2>{data.cardTitle}</h2>
+        <p class="soft">{data.summary}</p>
+        <div class="foot">
+          <a href={`/leadership/${id}`} class="btn btn-gold">Explore the integration case <span aria-hidden="true">→</span></a>
+          <p class="status">Status: Ongoing strategic initiative</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section id="flagship" class="part" aria-labelledby="flagship-h">
+    <div class="wrap stack" style="--gap: 28px">
       <h2 id="flagship-h" class="h2">Flagship cases</h2>
       <div class="two">{flagship.map((item) => <CaseCard {item} />)}</div>
-      {current.map(({ id, data }) => (
-        <article class="dark-card current">
-          <div class="stack" style="--gap: 10px">
-            <p class="eyebrow">Current transformation · {data.organisation}</p>
-            <h3><a href={`/leadership/${id}`} class="cover-link">{data.title}</a></h3>
-            <p class="soft">{data.summary}</p>
-          </div>
-          <p class="status">Ongoing</p>
-        </article>
-      ))}
+      <p class="talks">
+        <span>Related speaking topics:</span>
+        {talks.map(({ id, data }) => <a href={`/speaking#${id}`}>{data.title} <span aria-hidden="true">→</span></a>)}
+      </p>
     </div>
   </section>
 
-  <section class="more-cases" aria-labelledby="more-h">
-    <div class="wrap stack" style="--gap: 40px">
-      <h2 id="more-h" class="h2">More cases</h2>
+  <section class="part" aria-labelledby="more-h">
+    <div class="wrap stack" style="--gap: 28px">
+      <h2 id="more-h" class="h2">Additional Leadership Case Studies</h2>
       <div class="three">{others.map((item) => <CaseCard {item} small />)}</div>
     </div>
   </section>
 
   <section id="initiatives" class="white" aria-labelledby="initiatives-h">
-    <div class="wrap section stack" style="--gap: 40px">
+    <div class="wrap initiatives stack" style="--gap: 28px">
       <h2 id="initiatives-h" class="h2">Selected Strategic Initiatives</h2>
       <div class="two">
-        {initiatives.map(({ title, text, tags, achievements }) => {
-          const sources = achievements.filter((item) => item.source);
-          return (
-            <article class="dark-card initiative">
-              <div class="achievements">
-                {achievements.map(({ organisation, headline }) => (
-                  <div><p class="eyebrow">{organisation}</p><p class="headline">{headline}</p></div>
+        {initiatives.map(({ title, text, achievements }) => (
+          <article class="dark-card initiative">
+            <div class:list={['achievements', { pair: achievements.length > 1 }]}>
+              {achievements.map(({ organisation, headline, label }) => (
+                <div><p class="eyebrow">{organisation}</p><p class="headline">{headline}</p>{label && <p class="soft label">{label}</p>}</div>
+              ))}
+            </div>
+            <h3>{title}</h3>
+            <p class="soft">{text}</p>
+            {achievements.some((item) => item.link) && (
+              <p class="links">
+                {achievements.map(({ organisation, link }) => link && (
+                  <a href={link.href}>{link.title}<span class="sr-only"> at {organisation}</span> <span aria-hidden="true">→</span></a>
                 ))}
-              </div>
-              <h3>{title}</h3>
-              <p class="soft">{text}</p>
-              {tags.length > 0 && <p class="tags">{tags.join(' · ')}</p>}
-              {sources.length > 0 && (
-                <p class="links">
-                  {sources.map(({ organisation, source }) => (
-                    <a href={`/leadership/${source!.id}`}>Read the {organisation} case<span class="sr-only">: {source!.data.shortTitle}</span> <span aria-hidden="true">→</span></a>
-                  ))}
-                </p>
-              )}
-            </article>
-          );
-        })}
+              </p>
+            )}
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <CtaBand title="Contact" text="Contact me about executive opportunities, speaking invitations or professional collaborations." href="/contact?type=exec" label="Discuss executive opportunities" />
+  <CtaBand
+    title="Let’s start a conversation"
+    text="I welcome executive leadership opportunities, professional collaborations and invitations to speak about responsible innovation, enterprise risk and governance."
+    href="/contact?type=exec"
+    label="Discuss executive opportunities"
+  >
+    <a href="/speaking" class="btn btn-line">Explore speaking topics</a>
+    <a href="/contact?type=collab" class="btn btn-line">Discuss a collaboration</a>
+  </CtaBand>
 </BaseLayout>
 
 <style>
-  .current { flex-direction: row; justify-content: space-between; align-items: center; gap: 24px; }
-  .current a { color: inherit; }
-  .status { flex: none; padding: 4px 14px; border: 1px solid var(--champagne); color: var(--champagne); }
-  .more-cases { padding-bottom: 104px; }
-  .achievements { display: flex; flex-wrap: wrap; gap: 14px 40px; }
-  .dark-card .headline { margin-top: 6px; font: 400 30px/1.2 var(--serif); color: var(--champagne); }
+  .jump { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; font-weight: 500; color: var(--gold); }
+  .jump a { padding-block: 8px; }
+  .jump a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .feature { padding-top: 48px; }
+  .current { gap: 16px; padding: 40px; }
+  .current h2 { max-width: 820px; font-size: 32px; line-height: 1.2; }
+  .current .soft { max-width: 820px; font-size: 17px; }
+  .foot { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .foot .btn { color: var(--navy); }
+  .dark-card .status { color: var(--champagne); }
+  .part { padding-top: 64px; }
+  .talks { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; }
+  .talks a { font-weight: 600; color: var(--gold-text); }
+  .talks a:hover, .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  #initiatives { margin-top: 72px; }
+  .initiatives { padding-block: 64px 72px; }
+  .achievements.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .dark-card .headline { margin-top: 6px; font: 400 28px/1.2 var(--serif); color: var(--champagne); }
+  .dark-card .label { margin-top: 4px; font-size: 14px; }
+  .initiative { gap: 12px; padding: 28px 32px; }
   .initiative h3 { font: 600 18px/1.4 var(--sans); }
-  .dark-card .tags { font-size: 13px; color: var(--light-soft); }
-  .dark-card .links { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; font-weight: 600; }
-  .links a { padding-block: 4px; }
-  .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  @media (max-width: 1080px) { .more-cases .three { grid-template-columns: minmax(0, 1fr); } }
+  .dark-card .links { margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px; font-weight: 600; }
+  .links a { padding-block: 6px; }
   @media (max-width: 720px) {
-    .current { flex-direction: column; align-items: flex-start; }
-    .more-cases { padding-bottom: 48px; }
-    .dark-card .headline { font-size: 25px; }
+    .feature { padding-top: 24px; }
+    .current { padding: 26px 22px; }
+    .current h2 { font-size: 25px; }
+    .current .soft { font-size: 16px; }
+    .part { padding-top: 44px; }
+    #initiatives { margin-top: 44px; }
+    .initiatives { padding-block: 44px 48px; }
+    .initiative { padding: 24px 22px; }
+    .dark-card .headline { font-size: 24px; }
   }
 </style>

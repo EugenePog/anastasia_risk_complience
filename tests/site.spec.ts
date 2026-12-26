@@ -83,16 +83,39 @@ test('home: hero actions, evidence, flagship cases and old deep links', async ({
   for (const id of ['impact', 'expertise', 'about', 'experience', 'speaking']) await expect(page.locator(`#${id}`)).toHaveCount(1);
 });
 
-test('leadership: four flagship cases, every other case and eleven initiatives', async ({ page }) => {
+test('leadership: current role first, four flagships, three more cases, eight initiatives', async ({ page }) => {
   await page.goto('/leadership');
+  await expect(page.locator('h2').first()).toHaveText('Leading Risk Governance Through Global Business Integration');
+  await expect(page.locator('.current')).toContainText('Status: Ongoing strategic initiative');
+  await expect(page.getByRole('link', { name: 'Explore the integration case' })).toHaveAttribute('href', '/leadership/b2b-integration');
+  await expect(page.locator('#flagship .case')).toHaveCount(4);
   await expect(page.locator('.case')).toHaveCount(7);
-  await expect(page.locator('.current')).toContainText('Ongoing');
-  await expect(page.locator('.initiative')).toHaveCount(11);
-  await expect(page.locator('.initiative .headline').first()).toHaveText('Responsible AI at Scale');
+  await expect(page.locator('.initiative')).toHaveCount(8);
 });
 
-test('about: credentials', async ({ page }) => {
+test('leadership: three contact paths', async ({ page }) => {
+  await page.goto('/leadership');
+  for (const [name, href] of [
+    ['Discuss executive opportunities', '/contact?type=exec'],
+    ['Explore speaking topics', '/speaking'],
+    ['Discuss a collaboration', '/contact?type=collab'],
+  ]) await expect(page.locator('.cta').getByRole('link', { name })).toHaveAttribute('href', href);
+});
+
+test('leadership: initiative links open the exact section of a case', async ({ page }) => {
+  await page.goto('/leadership');
+  const links = await page.locator('.initiative .links a').evaluateAll((all) => all.map((link) => link.getAttribute('href')!));
+  expect(links).toHaveLength(6);
+  for (const href of links) {
+    await page.goto(href);
+    await expect(page.locator(`#${href.split('#')[1]} h2`)).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'Back to leadership' })).toHaveAttribute('href', '/leadership');
+  }
+});
+
+test('about: portrait and credentials', async ({ page }) => {
   await page.goto('/about');
+  await expect(page.getByAltText('Portrait of Anastasiia Kurdiukova')).toBeInViewport();
   await expect(page.getByText('Certified Internal Auditor')).toBeVisible();
 });
 
@@ -120,6 +143,15 @@ test('every internal link and anchor works, and the experience figure is the sam
   }
   expect(seen.size).toBeGreaterThan(15);
   expect([...years]).toEqual(['18+']);
+});
+
+test('Instagram links open the current account', async ({ page }) => {
+  for (const path of ['/', '/about', '/insights', '/contact']) {
+    await page.goto(path);
+    const links = await page.locator('a[href*="instagram.com"]').evaluateAll((all) => all.map((link) => link.getAttribute('href')));
+    expect(new Set(links)).toEqual(new Set(['https://www.instagram.com/pro_compliance_blog/']));
+    expect(await page.locator('body').innerText()).not.toMatch(/@pro_compliance(?!_blog)/);
+  }
 });
 
 test('old blog addresses redirect to insights', async ({ request }) => {

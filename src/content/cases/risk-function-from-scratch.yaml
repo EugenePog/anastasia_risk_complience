@@ -1,5 +1,6 @@
 title: "Building Enterprise Risk & Compliance Governance in a Highly Volatile Environment"
 shortTitle: "Risk function from zero"
+cardTitle: "Building Risk & Compliance Under Uncertainty"
 organisation: "SberMarket"
 context: "Digital commerce"
 period: "2021–2022"
@@ -7,8 +8,9 @@ status: "completed"
 placement: "flagship"
 order: 3
 figure: "0 → 1"
-figureLabel: "Risk & compliance function built from the ground up"
-summary: "Built governance capabilities designed to adapt to a rapidly changing risk environment."
+figureLabel: "Function established"
+summary: "Built the risk and compliance function from scratch in 2022, amid rapidly evolving geopolitical and regulatory conditions."
+description: "Built governance capabilities designed to adapt to a rapidly changing risk environment."
 challenge: "Establishing a risk and compliance function within a rapidly developing digital commerce business in 2022, against a backdrop of geopolitical disruption, escalating international sanctions and rapidly evolving regulatory requirements."
 mandate:
   - "As Head of Risk Management & Compliance, build the function from scratch while addressing emerging risks, regulatory uncertainty and evolving business needs."
@@ -18,7 +20,9 @@ approach:
   - "Embedded risk management and compliance controls into digital business operations."
   - "Established corporate ethics standards, policies and the Code of Conduct."
   - "Built governance capabilities designed to adapt to a rapidly changing risk environment."
+sections: []
 impact:
   - "Established a formal risk and compliance capability during a period of extraordinary geopolitical and regulatory disruption, strengthening organisational accountability, risk visibility, regulatory responsiveness and business resilience."
 evidence: []
+skills: ["Building risk functions from the ground up", "Enterprise risk management frameworks", "Corporate ethics"]
 related: ["integrated-second-line", "b2b-integration"]

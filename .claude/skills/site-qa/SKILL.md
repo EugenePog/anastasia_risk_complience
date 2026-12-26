@@ -23,7 +23,7 @@ Scripts: `npm run test:e2e`, `npm run test:a11y`, `npm run lhci`.
 6. `/contact?topic=speaking` preselects Speaking invitation and shows the event hint.
 7. Contact form (Turnstile test keys, Resend mocked via `page.route('**/api/contact')` or a dev flag):
    valid → success only after 200; missing each required field → inline error + input kept; invalid email; delivery failure (502) → failure message + input kept; 429 → rate-limit message.
-8. Footer LinkedIn and Instagram (@pro_compliance) links present and `https`.
+8. Footer LinkedIn and Instagram (@pro_compliance_blog) links present and `https`.
 9. No horizontal scroll at 320 px (`document.documentElement.scrollWidth <= innerWidth`).
 10. `/keystatic` and `/api/*` are excluded from `sitemap-index.xml`; `robots.txt` disallows `/keystatic`.
 

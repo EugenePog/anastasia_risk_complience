@@ -1,11 +1,9 @@
 title: "Business Continuity & Operational Resilience"
-order: 5
+order: 2
 achievements:
   - organisation: "Mercedes-Benz Bank"
-    headline: ""
+    headline: "3 legal entities"
+    label: ""
     case: "integrated-second-line"
-text: "Leading the first transition to remote operations across all three entities during COVID-19."
-tags:
-  - "Crisis leadership"
-  - "Business continuity"
-  - "Operational resilience"
+    section: "business-continuity"
+text: "Led the first transition to remote operations across three financial services entities during COVID-19."

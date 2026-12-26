@@ -3,20 +3,16 @@ import { site } from '../config/site';
 ---
 
 <div class="follow">
-  <div class="stack" style="--gap: 6px">
-    <h2>Follow the AI Risk Series</h2>
-    <p>On LinkedIn and @pro_compliance on Instagram.</p>
-  </div>
+  <h2>Follow the AI Risk Series on LinkedIn and {site.instagramName} on Instagram.</h2>
   <div class="links actions">
     <a href={site.linkedin} class="btn btn-gold">LinkedIn <span aria-hidden="true">↗</span></a>
-    <a href={site.instagram} class="btn outline">@pro_compliance <span aria-hidden="true">↗</span></a>
+    <a href={site.instagram} class="btn outline">{site.instagramName} <span aria-hidden="true">↗</span></a>
   </div>
 </div>
 
 <style>
   .follow { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 32px 36px; background: #fff; border: 1px solid var(--card-line); }
-  h2 { font-size: 24px; color: var(--navy); }
-  p { font-size: 15px; }
+  h2 { flex: 1 1 340px; font-size: 24px; color: var(--navy); }
   .links { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn { padding: 13px 22px; }
   .outline { border-color: var(--navy); color: var(--navy); font-weight: 500; }

@@ -42,5 +42,5 @@ navy hero and metrics → off-white impact → white expertise → navy about �
 
 ## Imagery
 - Plain navy backdrop. No skyline, globe or dots.
-- Portrait: upright 4:5 crop, square corners, no frame. Name and title are always HTML text.
+- Portrait: upright 4:5 crop, square corners, no frame. On About it sits in a card with a thin gold border, social links and a quote. Name and title are always HTML text.
 - No decorative numbering or icons.

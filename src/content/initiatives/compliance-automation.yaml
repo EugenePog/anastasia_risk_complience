@@ -1,11 +1,14 @@
-title: "Compliance Transformation & Automation"
-order: 8
+title: "Governance Automation & Operational Efficiency"
+order: 5
 achievements:
   - organisation: "Mercedes-Benz Bank"
     headline: "Up to 30%"
+    label: "Compliance workload reduction"
     case: "integrated-second-line"
+    section: "compliance-automation"
   - organisation: "DORMA"
     headline: "46%"
+    label: "Deal approval time reduction"
     case: "digital-deal-approval"
-text: "Reducing manual compliance workload by up to 30% and deal approval time by 46%, respectively."
-tags: []
+    section: "deal-approval"
+text: "Reduced compliance workload by up to 30% at Mercedes-Benz Bank and deal approval time by 46% at DORMA."

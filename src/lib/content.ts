@@ -9,16 +9,19 @@ export const getExpertise = async () => (await getCollection('expertise')).sort(
 export const getTalks = async () => (await getCollection('talks')).sort(byOrder);
 export const getTimeline = async () => (await getCollection('timeline')).sort(byOrder);
 
-/** An achievement without its own headline shows the figure of its case, so the two cannot drift apart. */
+/** Each achievement gets the address of the exact section it links to. A wrong case or section stops the build. */
 export async function getInitiatives() {
   const entries = (await getCollection('initiatives')).sort(byOrder);
   return Promise.all(
-    entries.map(async ({ data }) => ({
+    entries.map(async ({ id, data }) => ({
       ...data,
       achievements: await Promise.all(
         data.achievements.map(async (item) => {
-          const source = item.case ? await getEntry(item.case) : undefined;
-          return { organisation: item.organisation, headline: item.headline || source!.data.figure, source };
+          if (!item.case) return { ...item, link: undefined };
+          const source = await getEntry(item.case);
+          const section = source?.data.sections.find((entry) => entry.id === item.section);
+          if (!section) throw new Error(`Initiative "${id}": case "${item.case.id}" has no section "${item.section}".`);
+          return { ...item, link: { href: `/leadership/${source!.id}#${section.id}`, title: section.title } };
         }),
       ),
     })),

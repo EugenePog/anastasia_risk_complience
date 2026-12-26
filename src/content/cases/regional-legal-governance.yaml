@@ -1,5 +1,6 @@
 title: "Protecting Business Value Through Strategic Legal and Regulatory Governance"
 shortTitle: "Regional legal governance"
+cardTitle: "Regional Legal & Regulatory Leadership"
 organisation: "Air France–KLM"
 context: "Regional legal & regulatory governance"
 period: ""
@@ -7,8 +8,9 @@ status: "completed"
 placement: "index"
 order: 8
 figure: "Up to 20%"
-figureLabel: "Reduction in legal costs within two years"
-summary: "Successfully recovered the KLM.ru domain name without an acquisition payment."
+figureLabel: "Legal cost reduction in two years"
+summary: "Optimised litigation and outside-counsel management, led four successful regulatory audits and reduced legal costs by up to 20% over two years."
+description: "Successfully recovered the KLM.ru domain name without an acquisition payment."
 challenge: "Providing effective legal, regulatory and compliance oversight across multiple international markets while protecting corporate interests, managing legal costs and supporting commercial operations."
 mandate:
   - "As the sole Regional Legal Counsel covering Russia, Ukraine, Armenia and Tajikistan, led legal, compliance and regulatory risk activities across five legal entities."
@@ -17,9 +19,13 @@ approach:
   - "Led regional legal and regulatory risk assessments across four international markets."
   - "Represented the business during regulatory inspections and audits."
   - "Strengthened litigation management and coordination of external legal counsel."
-  - "Conducted comprehensive legal research, historical ownership analysis and review of relevant court practice to establish a strong legal position for recovering the KLM.ru domain name."
-  - "Developed and led negotiations with the existing domain holder, securing its return without an acquisition payment."
   - "Embedded legal and regulatory risk considerations into commercial and operational decision-making."
+sections:
+  - id: "domain-recovery"
+    title: "KLM.ru domain recovery"
+    points:
+      - "Conducted comprehensive legal research, historical ownership analysis and review of relevant court practice to establish a strong legal position for recovering the KLM.ru domain name."
+      - "Developed and led negotiations with the existing domain holder, securing its return without an acquisition payment."
 impact:
   - "Successfully recovered the KLM.ru domain name without an acquisition payment, delivering estimated cost avoidance of approximately €100,000 and restoring control over an important digital brand asset."
   - "Reduced legal costs by up to 20% within two years and successfully managed four regulatory audits, strengthening regional regulatory preparedness and protecting business value."
@@ -32,4 +38,5 @@ evidence:
     label: "Markets"
   - figure: "5"
     label: "Legal entities"
+skills: ["Strategic negotiation", "Digital asset protection", "Dispute resolution", "Regulatory engagement"]
 related: ["digital-deal-approval", "integrated-second-line"]

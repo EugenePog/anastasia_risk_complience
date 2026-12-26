@@ -4,26 +4,34 @@ interface Props {
   lead?: string;
   eyebrow?: string;
   long?: boolean;
+  compact?: boolean;
 }
-const { title, lead, eyebrow, long = false } = Astro.props;
+const { title, lead, eyebrow, long = false, compact = false } = Astro.props;
 ---
 
 <div class="navy dark">
-  <div class="wrap head">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1 class:list={{ long }}>{title}</h1>
-    {lead && <p class="lead">{lead}</p>}
-    <slot />
+  <div class:list={['wrap', { split: Astro.slots.has('side') }]}>
+    <div class:list={['head', { compact }]}>
+      <slot name="before" />
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 class:list={{ long }}>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    <slot name="side" />
   </div>
 </div>
 
 <style>
   .head { padding-block: 72px 64px; display: flex; flex-direction: column; gap: 16px; }
+  .head.compact { padding-block: 52px 48px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 440px; align-items: center; gap: 0 64px; }
   .head > :global(*) { max-width: 800px; }
   h1 { font-size: 52px; line-height: 1.1; }
   h1.long { font-size: 42px; line-height: 1.15; }
+  @media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 720px) {
-    .head { padding-block: 48px 40px; }
+    .head, .head.compact { padding-block: 48px 40px; }
     h1 { font-size: 38px; }
     h1.long { font-size: 30px; }
   }

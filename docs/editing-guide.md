@@ -16,7 +16,7 @@ An article without text stops the publishing, and the previous version stays onl
 | In the editor | Where it shows |
 |---|---|
 | Case studies | Homepage, Leadership & Impact, and the page of each case |
-| Strategic initiatives | Leadership & Impact. An empty headline shows the figure of its case |
+| Strategic initiatives | Leadership & Impact. To link a card, choose its case and the section of that case |
 | Expertise | Homepage (short) and Expertise |
 | Speaking topics | Speaking |
 | Career timeline | About |

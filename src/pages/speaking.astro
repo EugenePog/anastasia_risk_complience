@@ -28,8 +28,8 @@ const talks = await getTalks();
     <div class="wrap section stack" style="--gap: 40px">
       <h2 id="topics-h" class="h2">Signature topics</h2>
       <div class="two">
-        {talks.map(({ data }) => (
-          <article class="card talk">
+        {talks.map(({ id, data }) => (
+          <article {id} class="card talk">
             <p class="eyebrow">For {data.audience.charAt(0).toLowerCase() + data.audience.slice(1)}</p>
             <h3>{data.title}</h3>
             <h4>Takeaways</h4>

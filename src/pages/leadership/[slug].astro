@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHead from '../../components/PageHead.astro';
 import CaseCard from '../../components/CaseCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { getCases } from '../../lib/content';
+import { getCases, getTalks } from '../../lib/content';
 
 export async function getStaticPaths() {
   return (await getCases()).map((item) => ({ params: { slug: item.id }, props: { item } }));
@@ -12,11 +12,13 @@ export async function getStaticPaths() {
 
 const { data } = Astro.props.item;
 const related = await getEntries(data.related);
+const talks = (await getTalks()).filter((talk) => talk.data.case?.id === Astro.props.item.id);
 const ongoing = data.status === 'ongoing';
 ---
 
-<BaseLayout title={`${data.shortTitle} | Anastasiia Kurdiukova`} description={data.summary}>
+<BaseLayout title={`${data.shortTitle} | Anastasiia Kurdiukova`} description={data.description}>
   <PageHead title={data.title} eyebrow={`${data.organisation}${data.context && ` · ${data.context}`}`} long>
+    <p slot="before"><a class="back" href="/leadership"><span aria-hidden="true">←</span> Back to leadership</a></p>
     {data.figure && <p class="figure">{data.figure} <span>{data.figureLabel}</span></p>}
   </PageHead>
 
@@ -25,13 +27,21 @@ const ongoing = data.status === 'ongoing';
       {data.challenge && <section><h2>Business challenge</h2><p>{data.challenge}</p></section>}
       <section><h2>Leadership mandate</h2>{data.mandate.map((text) => <p>{text}</p>)}</section>
       {data.approach.length > 0 && <section><h2>Strategic approach</h2><ul>{data.approach.map((text) => <li>{text}</li>)}</ul></section>}
+      {data.sections.map(({ id, title, points }) => <section {id}><h2>{title}</h2><ul>{points.map((text) => <li>{text}</li>)}</ul></section>)}
       <section><h2>{ongoing ? 'Current contribution and intended impact' : 'Business impact'}</h2>{data.impact.map((text) => <p>{text}</p>)}</section>
+      {data.skills.length > 0 && <section><h2>Relevant skills</h2><p>{data.skills.join(' · ')}</p></section>}
+      {talks.length > 0 && (
+        <section>
+          <h2>Speaking on this topic</h2>
+          <ul>{talks.map((talk) => <li><a class="talk" href={`/speaking#${talk.id}`}>{talk.data.title}</a></li>)}</ul>
+        </section>
+      )}
     </div>
     <aside aria-label="Case facts">
       <dl>
         <div><dt>Organisation</dt><dd>{data.organisation}</dd></div>
         {data.period && <div><dt>Role period</dt><dd>{data.period}</dd></div>}
-        <div><dt>Status</dt><dd>{ongoing ? 'Ongoing' : 'Completed'}</dd></div>
+        <div><dt>Status</dt><dd>{ongoing ? 'Ongoing strategic initiative' : 'Completed'}</dd></div>
         {data.evidence.map(({ figure, label }) => <div class="fact"><dt>{label}</dt><dd>{figure}</dd></div>)}
       </dl>
     </aside>
@@ -51,6 +61,9 @@ const ongoing = data.status === 'ongoing';
 </BaseLayout>
 
 <style>
+  .back { font-size: 14px; font-weight: 500; color: var(--gold); padding-block: 8px; }
+  .back:hover, .talk:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .talk { font-weight: 600; color: var(--gold-text); }
   .figure { margin-top: 12px; font: 400 40px/1.2 var(--serif); color: var(--gold); }
   .figure span { display: block; margin-top: 6px; font: 400 16px/1.5 var(--sans); color: var(--light-soft); }
   .columns { display: grid; grid-template-columns: minmax(0, 720px) 320px; justify-content: space-between; gap: 48px 64px; align-items: start; }

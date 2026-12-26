@@ -1,5 +1,6 @@
 title: "Financial Risk Mitigation & Fraud Prevention"
 shortTitle: "Payment fraud prevention"
+cardTitle: "Strengthening Payment Fraud Prevention"
 organisation: "Booking.com"
 context: ""
 period: "2022–Feb 2026"
@@ -7,14 +8,18 @@ status: "completed"
 placement: "flagship"
 order: 2
 figure: "~€20M"
-figureLabel: "Estimated fraud losses prevented"
-summary: "Strengthening payment risk controls, contributing to estimated loss avoidance of approximately €20 million."
+figureLabel: "Estimated loss avoidance"
+summary: "Contributed to targeted payment risk control enhancements to mitigate material fraud exposure. The estimated losses prevented were approximately €20 million."
+description: "Strengthening payment risk controls, contributing to estimated loss avoidance of approximately €20 million."
 challenge: ""
 mandate:
   - "Helped improve payment and fraud prevention controls to address potential losses in customer-service operations."
-approach: []
+approach:
+  - "Contributed to targeted payment risk control enhancements to mitigate material fraud exposure."
+sections: []
 impact:
-  - "Strengthening payment risk controls, contributing to estimated loss avoidance of approximately €20 million."
-  - "The estimate reflects projected exposure."
+  - "The estimated losses prevented were approximately €20 million."
+  - "The estimate reflects projected exposure. It is loss avoidance, not realised cash savings, and I contributed to it as part of a wider team."
 evidence: []
+skills: ["Fraud risk prevention and mitigation", "Payment risk controls"]
 related: ["responsible-ai-customer-service", "financial-crime-governance"]
